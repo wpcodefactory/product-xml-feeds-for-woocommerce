@@ -39,7 +39,7 @@ class Alg_WC_PXF_Mapper {
 			$item = array( '_raw' => self::custom_item( (int) $model['id'], $config ) );
 		} else {
 			foreach ( $channel['fields'] as $field => $def ) {
-				$map   = ( isset( $mapping[ $field ] ) && is_array( $mapping[ $field ] ) ? $mapping[ $field ] : array() );
+				$map   = self::mapping_for( $mapping, $field );
 				$value = self::field_value( $field, $def, $map, $model, $channel, $config );
 				if ( self::is_empty( $value ) ) {
 					continue;
@@ -60,6 +60,26 @@ class Alg_WC_PXF_Mapper {
 		 * @param array $config  Feed config.
 		 */
 		return apply_filters( 'alg_wc_pxf_item', $item, $model, $channel, $config );
+	}
+
+	/**
+	 * mapping_for: the feed's mapping entry of a field. Saved configs keep field names through sanitize_key() (lower
+	 * case), so mixed-case fields such as "deliveryCosts_dhl" are also looked up that way.
+	 *
+	 * @version 4.0.1
+	 * @since   4.0.1
+	 *
+	 * @param   array  $mapping Feed mapping.
+	 * @param   string $field   Channel field name.
+	 * @return  array
+	 */
+	static function mapping_for( $mapping, $field ) {
+		$field = (string) $field;
+		if ( isset( $mapping[ $field ] ) && is_array( $mapping[ $field ] ) ) {
+			return $mapping[ $field ];
+		}
+		$key = sanitize_key( $field );
+		return ( $key !== $field && isset( $mapping[ $key ] ) && is_array( $mapping[ $key ] ) ? $mapping[ $key ] : array() );
 	}
 
 	/**

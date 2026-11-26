@@ -167,7 +167,7 @@ foreach ( $fields as $key => $f ) {
 	$by_group[ $g ][ $key ] = $f;
 	if ( true === ( isset( $f['required'] ) ? $f['required'] : false ) ) {
 		$req_total++;
-		if ( ! empty( $mapping[ $key ] ) || ! empty( $f['source'] ) ) {
+		if ( ( class_exists( 'Alg_WC_PXF_Mapper' ) ? Alg_WC_PXF_Mapper::mapping_for( $mapping, $key ) : ! empty( $mapping[ $key ] ) ) || ! empty( $f['source'] ) ) {
 			$req_filled++;
 		}
 	}
@@ -190,7 +190,7 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 				echo '<h2 class="section-label">' . esc_html( isset( $groups[ $g ] ) ? $groups[ $g ] : ucfirst( $g ) ) . '</h2>';
 				foreach ( $list as $key => $f ) :
 					$req     = isset( $f['required'] ) ? $f['required'] : false;
-					$cur     = isset( $mapping[ $key ] ) ? (array) $mapping[ $key ] : array();
+					$cur     = class_exists( 'Alg_WC_PXF_Mapper' ) ? Alg_WC_PXF_Mapper::mapping_for( $mapping, $key ) : ( isset( $mapping[ $key ] ) ? (array) $mapping[ $key ] : array() );
 					$cur_src = $cur ? $cur['type'] . ':' . ( 'meta' === $cur['type'] || 'static' === $cur['type'] ? '' : $cur['key'] ) : '';
 					$val     = isset( $item[ $key ] ) ? ( is_array( $item[ $key ] ) ? implode( ', ', array_map( 'strval', array_filter( $item[ $key ], 'is_scalar' ) ) ) : (string) $item[ $key ] ) : '';
 					$sid     = 'pxf-src-' . $key;
