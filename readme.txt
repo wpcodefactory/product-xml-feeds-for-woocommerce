@@ -189,10 +189,20 @@ This connection is made only when the `convert_currency_from` and `convert_curre
 **Post-Activation:**
 Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds made with earlier versions are listed there too.
 
+== Screenshots ==
+
+1. Where do you sell? Pick a channel and get a ready feed.
+2. Fields: what is mapped, what is missing, and a preview of one product.
+3. Product check: the problems a channel would reject, in plain words, with Fix with AI.
+4. Google categories mapped once per WooCommerce category.
+5. All feeds with their status and link, including feeds made with earlier versions.
+
 == Changelog ==
 
 = 4.0.1 - 26/11/2026 =
 * Tweak - New plugin name: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI.
+* Tweak - Language and currency on the new feed screen no longer cut off their text.
+* Tweak - Screenshots for the plugin page.
 * Dev - WPFactory AI - Library updated (to v1.8.0): the AI Credits screen styled under the WPFactory menu.
 
 = 4.0.0 - 26/11/2026 =

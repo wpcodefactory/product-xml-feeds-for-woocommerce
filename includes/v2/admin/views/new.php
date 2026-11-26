@@ -90,7 +90,7 @@ $default_name = isset( $channels[ $pick ] ) ? $channels[ $pick ]['label'] . ( is
 							<option value="<?php echo esc_attr( $code ); ?>"<?php selected( $country, $code ); ?>><?php echo esc_html( html_entity_decode( $name ) ); ?></option>
 						<?php endforeach; ?>
 					</select></div>
-				<div class="fields-2">
+				<div><!-- Stacked: the side card is too narrow for two selects. -->
 					<div class="field"><label class="label" for="pxf-lang"><?php esc_html_e( 'Language', 'product-xml-feeds-for-woocommerce' ); ?></label>
 						<select id="pxf-lang" name="language" class="select">
 							<option value=""><?php echo esc_html( sprintf( /* translators: %s: locale. */ __( 'Site language (%s)', 'product-xml-feeds-for-woocommerce' ), $lang ) ); ?></option>
