@@ -200,7 +200,7 @@ Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds m
 == Changelog ==
 
 = 4.0.1 - 26/11/2026 =
-* Tweak - New plugin name: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI.
+* Tweak - New name on WordPress.org: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI. The Plugins screen shows the short name Product XML Feeds for WooCommerce.
 * Fix - A changed source for a field with capital letters in its name (for example idealo and PriceRunner fields) is now used in the feed and shown on the Fields tab.
 * Tweak - Language and currency on the new feed screen no longer cut off their text.
 * Tweak - Screenshots for the plugin page.
