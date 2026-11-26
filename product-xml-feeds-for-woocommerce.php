@@ -1,6 +1,6 @@
 <?php
 /*
-Plugin Name: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI
+Plugin Name: Product XML Feeds for WooCommerce
 Plugin URI: https://wpfactory.com/item/product-xml-feeds-woocommerce/
 Description: Ready product feeds for Google Shopping, Meta, idealo, Skroutz and more, checked before they go out, with AI for titles and missing details. Your own XML templates keep working.
 Version: 4.0.1
