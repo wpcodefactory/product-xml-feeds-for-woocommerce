@@ -63,8 +63,14 @@ class Alg_WC_PXF_Test_Fake_Transport implements Alg_WC_PXF_Pro_Upload_Transport 
 	/** @var string Current folder. */
 	public $cwd = '';
 
+	/** @var string Server key fingerprint this fake shows (SFTP). */
+	public $key = '';
+
 	public function connect( array $settings ) {
 		$this->calls[] = array( 'connect', $settings );
+		if ( ! empty( $settings['host_key'] ) && $settings['host_key'] !== $this->key ) {
+			return new WP_Error( 'alg_pxf_upload_host_key', 'The server shows a different identity key.' );
+		}
 		return $this->result( 'connect' );
 	}
 
@@ -93,6 +99,20 @@ class Alg_WC_PXF_Test_Fake_Transport implements Alg_WC_PXF_Pro_Upload_Transport 
 			unset( $this->files[ $this->cwd . '/' . $name ] );
 		}
 		return $r;
+	}
+
+	public function rename( $from, $to ) {
+		$this->calls[] = array( 'rename', $from, $to );
+		$r = $this->result( 'rename' );
+		if ( true === $r && isset( $this->files[ $this->cwd . '/' . $from ] ) ) {
+			$this->files[ $this->cwd . '/' . $to ] = $this->files[ $this->cwd . '/' . $from ];
+			unset( $this->files[ $this->cwd . '/' . $from ] );
+		}
+		return $r;
+	}
+
+	public function host_key() {
+		return $this->key;
 	}
 
 	public function close() {
@@ -125,6 +145,7 @@ class Alg_WC_PXF_Test_Fake_Transport implements Alg_WC_PXF_Pro_Upload_Transport 
 		$this->fail  = array();
 		$this->throw = '';
 		$this->cwd   = '';
+		$this->key   = '';
 	}
 }
 
@@ -350,10 +371,10 @@ do_action( 'alg_wc_pxf_upload', $feed ); // What Action Scheduler runs in the ba
 $name    = Alg_WC_PXF_Feeds::file_name( $feed );
 $connect = $fake->call( 'connect' );
 $put     = $fake->call( 'put' );
-alg_pxf_u( 'upload: connect, folder, put, close', array( 'connect', 'chdir', 'put', 'close' ) === $fake->steps(), $fake->steps() );
+alg_pxf_u( 'upload: connect, folder, put, rename, close', array( 'connect', 'chdir', 'put', 'rename', 'close' ) === $fake->steps(), $fake->steps() );
 alg_pxf_u( 'upload: server, port, user and decrypted password', $connect && 'files.example.test' === $connect[1]['host'] && 2222 === $connect[1]['port'] && 'demouser' === $connect[1]['user'] && 'Demo pass 2!' === $connect[1]['pass'] && $connect[1]['timeout'] > 0 );
 alg_pxf_u( 'upload: into the folder', array( 'chdir', '/feeds' ) === $fake->call( 'chdir' ) );
-alg_pxf_u( 'upload: the feed file under its own name', $put && $path === $put[1] && $name === $put[2], $put );
+alg_pxf_u( 'upload: the feed file under its own name (via a temporary name)', $put && $path === $put[1] && $name . '.uploading' === $put[2] && array( 'rename', $name . '.uploading', $name ) === $fake->call( 'rename' ), $put );
 alg_pxf_u( 'upload: the server got the same bytes', isset( $fake->files[ '/feeds/' . $name ] ) && file_get_contents( $path ) === $fake->files[ '/feeds/' . $name ] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 $r = $u::result( $feed );
 alg_pxf_u( 'upload: result ok with time, file and server', true === $r['ok'] && $r['time'] > 0 && $name === $r['file'] && 'files.example.test' === $r['host'] && '' === $r['message'] && 0 === $r['queued'] && $r['bytes'] === filesize( $path ), $r );
@@ -380,7 +401,7 @@ Alg_WC_PXF_Feeds::save_config( $feed, array( 'upload' => array( 'file_name' => '
 $fake->reset();
 $u::upload( $feed );
 $put = $fake->call( 'put' );
-alg_pxf_u( 'upload: own file name on the server', $put && 'shop-feed.xml' === $put[2] && isset( $fake->files['/feeds/shop-feed.xml'] ) );
+alg_pxf_u( 'upload: own file name on the server', $put && 'shop-feed.xml.uploading' === $put[2] && isset( $fake->files['/feeds/shop-feed.xml'] ) );
 
 // ---------------------------------------------------------------------------------------------------------------
 // A failed upload keeps the local feed and records a plain error.
@@ -561,6 +582,59 @@ alg_pxf_u( 'free: admin form adds no upload settings', ! isset( $out['upload'] )
 $res = $test( array(), $nonce );
 alg_pxf_u( 'free: test connection refused', 200 !== $res->get_status() && array() === $fake->calls, $res->get_status() );
 remove_filter( 'alg_wc_pxf_is_pro', '__return_false', 999 );
+
+// ---------------------------------------------------------------------------------------------------------------
+// 4.1 safety: written under a temporary name, then renamed; SFTP server key saved at the first upload.
+// ---------------------------------------------------------------------------------------------------------------
+
+$sf = Alg_WC_PXF_Feeds::create( array( 'name' => 'Upload safety', 'channel' => 'google', 'country' => 'US' ) );
+Alg_WC_PXF_Feeds::save_config( $sf, array( 'schedule' => 'manual', 'upload' => array( 'enabled' => '1', 'protocol' => 'ftp', 'host' => 'files.example.test', 'user' => 'demo', 'password' => 'Safe 1', 'folder' => '/feeds', 'file_name' => 'safe.xml' ) ) );
+$run( $sf );
+$fake->reset();
+$ok    = $u::upload( $sf );
+$steps = $fake->steps();
+$put   = $fake->call( 'put' );
+$ren   = $fake->call( 'rename' );
+alg_pxf_u( 'safe: written as safe.xml.uploading, then renamed to safe.xml', $ok && 'safe.xml.uploading' === $put[2] && array( 'rename', 'safe.xml.uploading', 'safe.xml' ) === $ren, $fake->calls );
+alg_pxf_u( 'safe: only safe.xml is left on the server', array( '/feeds/safe.xml' ) === array_keys( $fake->files ), array_keys( $fake->files ) );
+
+$fake->reset();
+$fake->fail['rename'] = 'rename refused';
+$ok = $u::upload( $sf );
+alg_pxf_u( 'safe: a failed rename deletes the temporary file and records the error', ! $ok && array() === $fake->files && in_array( 'delete', $fake->steps(), true ) && false !== strpos( (string) $u::result( $sf )['message'], 'rename refused' ), $u::result( $sf ) );
+alg_pxf_u( 'safe: the local feed file is kept', file_exists( Alg_WC_PXF_Feeds::file_path( $sf ) ) );
+
+// SFTP key.
+Alg_WC_PXF_Feeds::save_config( $sf, array( 'upload' => array( 'protocol' => 'sftp', 'password' => 'Safe 2' ) ) );
+$fake->reset();
+$fake->key = 'SHA256:FirstKeyAAAA';
+$ok        = $u::upload( $sf );
+$saved     = $raw_upload( $sf );
+alg_pxf_u( 'key: the first SFTP upload saves the server key', $ok && 'SHA256:FirstKeyAAAA' === $saved['host_key'], $saved );
+alg_pxf_u( 'key: the password is still the saved one after the key is saved', 'Safe 2' === $u::password( $u::settings( Alg_WC_PXF_Feeds::get_config( $sf ) ) ) );
+$fake->reset();
+$fake->key = 'SHA256:FirstKeyAAAA';
+alg_pxf_u( 'key: the same key uploads again', $u::upload( $sf ) && 'SHA256:FirstKeyAAAA' === $fake->call( 'connect' )[1]['host_key'] );
+$fake->reset();
+$fake->key = 'SHA256:OtherKeyBBBB';
+$ok        = $u::upload( $sf );
+alg_pxf_u( 'key: another key stops the upload before anything is sent', ! $ok && null === $fake->call( 'put' ) && false !== strpos( (string) $u::result( $sf )['message'], 'identity key' ), $u::result( $sf ) );
+Alg_WC_PXF_Feeds::save_config( $sf, array( 'upload' => array( 'host_key' => 'SHA256:Forged' ) ) );
+alg_pxf_u( 'key: a posted key is never taken', 'SHA256:FirstKeyAAAA' === $raw_upload( $sf )['host_key'] );
+Alg_WC_PXF_Feeds::save_config( $sf, array( 'upload' => array( 'forget_host_key' => '1' ) ) );
+alg_pxf_u( 'key: "Forget the saved server key" clears it', '' === $raw_upload( $sf )['host_key'] );
+$fake->reset();
+$fake->key = 'SHA256:OtherKeyBBBB';
+alg_pxf_u( 'key: after forgetting, the next upload saves the new key', $u::upload( $sf ) && 'SHA256:OtherKeyBBBB' === $raw_upload( $sf )['host_key'] );
+Alg_WC_PXF_Feeds::save_config( $sf, array( 'upload' => array( 'host' => 'new.example.test', 'password' => 'Safe 3' ) ) );
+alg_pxf_u( 'key: a new server address clears the saved key', '' === $raw_upload( $sf )['host_key'] );
+$fake->reset();
+$fake->key = 'SHA256:CheckKeyCCCC';
+$c = $u::check( $u::settings( Alg_WC_PXF_Feeds::get_config( $sf ) ), 'Safe 3' );
+alg_pxf_u( 'key: Test connection names the server key', ! empty( $c['ok'] ) && false !== strpos( $c['message'], 'SHA256:CheckKeyCCCC' ), $c );
+alg_pxf_u( 'key: the Server key row is on the screen for SFTP', false !== strpos( $rows( $sf ), 'data-pxf-upload-sftp-only' ) );
+Alg_WC_PXF_Feeds::delete( $sf );
+wp_delete_post( $sf, true );
 
 // ---------------------------------------------------------------------------------------------------------------
 // House rules on the new files, deleting a feed, clean-up.
