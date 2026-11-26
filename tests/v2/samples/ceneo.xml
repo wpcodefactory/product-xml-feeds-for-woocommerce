@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<offers xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1">
+	<o id="14" url="http://127.0.0.1:8096/product/beanie/" price="18.00" avail="1" weight="0.091">
+		<cat>PXF41 Outer/PXF41 Inner</cat>
+		<name>Beanie</name>
+		<imgs>
+			<main url="http://127.0.0.1:8096/wp-content/uploads/2026/11/beanie-2.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg"/>
+		</imgs>
+		<desc>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.</desc>
+		<attrs>
+			<a name="Marka">Northwind Test Brand</a>
+			<a name="EAN">4006381333979</a>
+		</attrs>
+	</o>
+	<o id="51" url="http://127.0.0.1:8096/product/salt-pepper-grinder-chef-edition/" price="19.90" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>Salt &amp; Pepper Grinder &lt;Set of 2&gt; &quot;Chef&quot; edition</name>
+		<desc>Uses &lt;ceramic&gt; burrs. 5 &gt; 3. Tom &amp; Jerry approved.</desc>
+		<attrs>
+			<a name="EAN">4006381333931</a>
+		</attrs>
+	</o>
+	<o id="58" url="http://127.0.0.1:8096/product/clearance-throw-blanket/" price="29.50" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>Clearance Throw Blanket</name>
+		<desc>Long description for the feed.</desc>
+		<attrs>
+			<a name="EAN">4006381333948</a>
+		</attrs>
+	</o>
+	<o id="55" url="http://127.0.0.1:8096/product/%d7%9e%d7%92%d7%91%d7%aa-%d7%97%d7%95%d7%a3-%d7%9b%d7%97%d7%95%d7%9c%d7%94/" price="19.90" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>מגבת חוף כחולה</name>
+		<desc>Long description for the feed.</desc>
+	</o>
+	<o id="57" url="http://127.0.0.1:8096/product/out-of-stock-lantern/" price="19.90" avail="99" stock="0">
+		<cat>Feed edge cases</cat>
+		<name>Out of Stock Lantern</name>
+		<desc>Long description for the feed.</desc>
+	</o>
+	<o id="66" url="http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Navy" price="79.00" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>Merino Crew Sweater - S, Navy</name>
+	</o>
+	<o id="67" url="http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Olive" price="79.00" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>Merino Crew Sweater - S, Olive</name>
+	</o>
+	<o id="68" url="http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Sand" price="79.00" avail="1">
+		<cat>Feed edge cases</cat>
+		<name>Merino Crew Sweater - S, Sand</name>
+	</o>
+	<o id="27" url="http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=red&amp;attribute_logo=No" price="42.00" avail="1" weight="0.68">
+		<cat>Uncategorized</cat>
+		<name>Hoodie - Red, No</name>
+		<imgs>
+			<main url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg"/>
+		</imgs>
+		<desc>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</desc>
+	</o>
+	<o id="28" url="http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=green&amp;attribute_logo=No" price="45.00" avail="1" weight="0.68">
+		<cat>Uncategorized</cat>
+		<name>Hoodie - Green, No</name>
+		<imgs>
+			<main url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg"/>
+			<i url="http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg"/>
+		</imgs>
+		<desc>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</desc>
+	</o>
+</offers>

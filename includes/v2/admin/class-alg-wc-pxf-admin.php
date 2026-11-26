@@ -400,11 +400,16 @@ class Alg_WC_PXF_Admin {
 	 * @return  array
 	 */
 	static function settings() {
-		return wp_parse_args( get_option( self::OPTION, array() ), array(
+		/**
+		 * Defaults of Product Feeds > Settings (modules add their own keys).
+		 *
+		 * @param array $defaults Defaults.
+		 */
+		return wp_parse_args( get_option( self::OPTION, array() ), (array) apply_filters( 'alg_wc_pxf_admin_settings_defaults', array(
 			'batch_size'          => 100,
 			'server_cron'         => false,
 			'remove_on_uninstall' => false,
-		) );
+		) ) );
 	}
 
 	/**
@@ -647,11 +652,18 @@ class Alg_WC_PXF_Admin {
 	static function post_save_settings() {
 		self::check_post( 'alg_wc_pxf_save_settings' );
 		$p = isset( $_POST['settings'] ) ? (array) wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
-		update_option( self::OPTION, array(
+		$settings = array(
 			'batch_size'          => max( 10, min( 500, absint( isset( $p['batch_size'] ) ? $p['batch_size'] : 100 ) ) ),
 			'server_cron'         => ! empty( $p['server_cron'] ),
 			'remove_on_uninstall' => ! empty( $p['remove_on_uninstall'] ),
-		), false );
+		);
+		/**
+		 * Settings saved from Product Feeds > Settings. Modules add their own sanitized keys from $p.
+		 *
+		 * @param array $settings Sanitized settings.
+		 * @param array $p        Posted settings (unslashed, not sanitized).
+		 */
+		update_option( self::OPTION, (array) apply_filters( 'alg_wc_pxf_admin_save_settings', $settings, $p ), false );
 		self::back( 'settings', array(), true );
 	}
 
@@ -754,7 +766,13 @@ class Alg_WC_PXF_Admin {
 				);
 			}
 		}
-		return $out;
+		/**
+		 * Feed config posted without JavaScript: modules add their own sanitized keys from $in.
+		 *
+		 * @param array $out Sanitized config.
+		 * @param array $in  Posted config.
+		 */
+		return (array) apply_filters( 'alg_wc_pxf_admin_sanitize_config', $out, $in );
 	}
 
 }

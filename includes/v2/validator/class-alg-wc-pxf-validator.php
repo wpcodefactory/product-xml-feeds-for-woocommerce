@@ -9,8 +9,10 @@
  * Rules: required and conditional fields from the channel spec, max lengths, allowed values, price above 0, sale
  * price lower than the price, a main image that is not the WooCommerce placeholder, GTIN length, check digit and
  * Google's banned prefixes, promo words and all caps in titles, and the identifier rules (GTIN, or brand and MPN).
+ * Channels with their own field names say which field is the title, image, GTIN, price, brand or MPN with the field
+ * key 'role'; 'gtin_lengths' on the GTIN field limits the accepted lengths (Heureka 13, Ceneo 8 or 13).
  *
- * @version 4.0.0
+ * @version 4.1.0
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -81,9 +83,19 @@ class Alg_WC_PXF_Validator {
 	protected static $seen = array();
 
 	/**
+	 * Roles of the current channel's fields (field => role), for the fix hints.
+	 *
+	 * @version 4.1.0
+	 * @since   4.1.0
+	 *
+	 * @var array
+	 */
+	protected static $roles = array();
+
+	/**
 	 * check.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   array $item    Field => value (string or array) as the mapper made it for the channel.
@@ -96,6 +108,12 @@ class Alg_WC_PXF_Validator {
 		$issues     = array();
 		$fields     = ( isset( $channel['fields'] ) && is_array( $channel['fields'] ) ) ? $channel['fields'] : array();
 		$generic    = empty( $fields ); // Custom templates: only the checks that matter everywhere.
+		self::$roles = array();
+		foreach ( $fields as $field => $spec ) {
+			if ( is_array( $spec ) && ! empty( $spec['role'] ) && is_string( $spec['role'] ) ) {
+				self::$roles[ (string) $field ] = $spec['role'];
+			}
+		}
 
 		// Required, conditional and recommended fields; max lengths; allowed values.
 		foreach ( $fields as $field => $spec ) {
@@ -142,11 +160,13 @@ class Alg_WC_PXF_Validator {
 		}
 
 		// Prices.
-		if ( $generic || isset( $fields['price'] ) ) {
-			$price = self::number( isset( $model['price'] ) && '' !== (string) $model['price'] ? $model['price'] : self::item_value( $item, 'price' ) );
+		$price_field = self::first_field( $fields, array( 'price' ), 'price' );
+		if ( $generic || '' !== $price_field ) {
+			$price_field = '' !== $price_field ? $price_field : 'price';
+			$price       = self::number( isset( $model['price'] ) && '' !== (string) $model['price'] ? $model['price'] : self::item_value( $item, $price_field ) );
 			if ( null === $price || $price <= 0 ) {
-				if ( ! self::has( 'missing_price' ) ) {
-					self::add( $issues, 'price_zero', 'price', 'error', __( 'The product has no price, or the price is 0. Channels do not accept free or unpriced products.', 'product-xml-feeds-for-woocommerce' ) );
+				if ( ! self::has( 'missing_' . $price_field ) ) {
+					self::add( $issues, 'price_zero', $price_field, 'error', __( 'The product has no price, or the price is 0. Channels do not accept free or unpriced products.', 'product-xml-feeds-for-woocommerce' ) );
 				}
 			} else {
 				$sale = self::number( isset( $model['sale_price'] ) && '' !== (string) $model['sale_price'] ? $model['sale_price'] : self::item_value( $item, 'sale_price' ) );
@@ -157,7 +177,7 @@ class Alg_WC_PXF_Validator {
 		}
 
 		// Main image.
-		$image_field = self::first_field( $fields, self::IMAGE_FIELDS );
+		$image_field = self::first_field( $fields, self::IMAGE_FIELDS, 'image' );
 		if ( $generic || '' !== $image_field ) {
 			$image_field = '' !== $image_field ? $image_field : 'image_link';
 			$image       = isset( $model['image_link'] ) && '' !== (string) $model['image_link'] ? (string) $model['image_link'] : self::scalar( self::item_value( $item, $image_field ) );
@@ -171,7 +191,7 @@ class Alg_WC_PXF_Validator {
 		}
 
 		// GTIN.
-		$gtin_field = self::first_field( $fields, self::GTIN_FIELDS );
+		$gtin_field = self::first_field( $fields, self::GTIN_FIELDS, 'gtin' );
 		if ( $generic || '' !== $gtin_field ) {
 			$gtin_field = '' !== $gtin_field ? $gtin_field : 'gtin';
 			$gtin       = self::scalar( self::item_value( $item, $gtin_field ) );
@@ -185,15 +205,29 @@ class Alg_WC_PXF_Validator {
 				} elseif ( 'prefix' === $problem ) {
 					self::add( $issues, 'gtin_banned_prefix', $gtin_field, 'error', __( 'The GTIN starts with a number reserved for in-store or coupon codes (02, 04, 2, 98 or 99). Google does not accept it: use the manufacturer\'s GTIN, or leave it empty.', 'product-xml-feeds-for-woocommerce' ) );
 				}
+				$lengths = ( isset( $fields[ $gtin_field ]['gtin_lengths'] ) ? array_map( 'intval', (array) $fields[ $gtin_field ]['gtin_lengths'] ) : array() );
+				$digits  = preg_replace( '/[\s\-]+/', '', $gtin );
+				if ( 'format' !== $problem && $lengths && ! in_array( strlen( $digits ), $lengths, true ) ) {
+					self::add(
+						$issues,
+						'gtin_length',
+						$gtin_field,
+						'error',
+						/* translators: 1: number of digits of the product's EAN, 2: accepted numbers of digits, for example "8, 13". */
+						sprintf( __( 'The EAN has %1$s digits. This channel accepts only EAN codes with %2$s digits.', 'product-xml-feeds-for-woocommerce' ), number_format_i18n( strlen( $digits ) ), implode( ', ', $lengths ) )
+					);
+				}
 			}
 		}
 
 		// Identifiers: GTIN, or brand and MPN; otherwise identifier_exists = no.
-		if ( isset( $fields['identifier_exists'] ) || ( isset( $fields['mpn'] ) && '' !== $gtin_field ) ) {
-			$has_gtin  = '' !== ( isset( $gtin ) ? $gtin : '' ) && ! self::has( 'gtin_invalid' ) && ! self::has( 'gtin_check_digit' ) && ! self::has( 'gtin_banned_prefix' );
-			$brand     = self::scalar( self::item_value( $item, 'brand' ) );
+		$brand_field = self::first_field( $fields, array( 'brand' ), 'brand' );
+		$mpn_field   = self::first_field( $fields, array( 'mpn' ), 'mpn' );
+		if ( isset( $fields['identifier_exists'] ) || ( '' !== $mpn_field && '' !== $gtin_field ) ) {
+			$has_gtin  = '' !== ( isset( $gtin ) ? $gtin : '' ) && ! self::has( 'gtin_invalid' ) && ! self::has( 'gtin_check_digit' ) && ! self::has( 'gtin_banned_prefix' ) && ! self::has( 'gtin_length' );
+			$brand     = self::scalar( self::item_value( $item, '' !== $brand_field ? $brand_field : 'brand' ) );
 			$brand     = '' !== $brand ? $brand : ( isset( $model['brand'] ) ? (string) $model['brand'] : '' );
-			$mpn       = self::scalar( self::item_value( $item, 'mpn' ) );
+			$mpn       = self::scalar( self::item_value( $item, '' !== $mpn_field ? $mpn_field : 'mpn' ) );
 			$mpn       = '' !== $mpn ? $mpn : ( isset( $model['mpn'] ) ? (string) $model['mpn'] : '' );
 			$exists    = strtolower( self::scalar( self::item_value( $item, 'identifier_exists' ) ) );
 			$exists    = '' !== $exists ? $exists : strtolower( isset( $model['identifier_exists'] ) ? (string) $model['identifier_exists'] : '' );
@@ -206,7 +240,7 @@ class Alg_WC_PXF_Validator {
 		}
 
 		// Title rules (promo words, all caps). Checked on what the feed sends: the AI title when one is used.
-		$title_field = self::first_field( $fields, self::TITLE_FIELDS );
+		$title_field = self::first_field( $fields, self::TITLE_FIELDS, 'title' );
 		if ( '' !== $title_field || $generic ) {
 			$title_field = '' !== $title_field ? $title_field : 'title';
 			$title       = self::scalar( self::item_value( $item, $title_field ) );
@@ -324,7 +358,7 @@ class Alg_WC_PXF_Validator {
 	/**
 	 * reason: one plain line for a code and a count of products ("12 products have no brand").
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   string $code  Issue code.
@@ -355,6 +389,9 @@ class Alg_WC_PXF_Validator {
 			case 'gtin_banned_prefix':
 				/* translators: %s: number of products. */
 				return sprintf( _n( '%s product has a GTIN Google does not accept', '%s products have a GTIN Google does not accept', $count, 'product-xml-feeds-for-woocommerce' ), $n );
+			case 'gtin_length':
+				/* translators: %s: number of products. */
+				return sprintf( _n( '%s product has an EAN with a length this channel does not accept', '%s products have an EAN with a length this channel does not accept', $count, 'product-xml-feeds-for-woocommerce' ), $n );
 			case 'missing_identifiers':
 				/* translators: %s: number of products. */
 				return sprintf( _n( '%s product has no GTIN and no brand with MPN', '%s products have no GTIN and no brand with MPN', $count, 'product-xml-feeds-for-woocommerce' ), $n );
@@ -610,7 +647,7 @@ class Alg_WC_PXF_Validator {
 	/**
 	 * The field an issue code is about.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   string $code Code.
@@ -625,6 +662,7 @@ class Alg_WC_PXF_Validator {
 			'gtin_invalid'        => 'gtin',
 			'gtin_check_digit'    => 'gtin',
 			'gtin_banned_prefix'  => 'gtin',
+			'gtin_length'         => 'gtin',
 			'missing_identifiers' => 'gtin',
 			'identifier_conflict' => 'identifier_exists',
 			'title_promo'         => 'title',
@@ -738,7 +776,7 @@ class Alg_WC_PXF_Validator {
 	/**
 	 * Adds one issue (once per code).
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   array  $issues   Issues.
@@ -757,7 +795,7 @@ class Alg_WC_PXF_Validator {
 			'field'    => $field,
 			'severity' => $severity,
 			'message'  => $message,
-			'fix'      => self::fix_for( $field, $code ),
+			'fix'      => self::fix_for( isset( self::$roles[ $field ] ) ? self::$roles[ $field ] : $field, $code ),
 		);
 	}
 
@@ -775,16 +813,24 @@ class Alg_WC_PXF_Validator {
 	}
 
 	/**
-	 * First of some field ids the channel declares.
+	 * First of some field ids the channel declares; a field with the given 'role' comes first.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
-	 * @param   array $fields Channel fields.
-	 * @param   array $ids    Candidates.
+	 * @param   array  $fields Channel fields.
+	 * @param   array  $ids    Candidates.
+	 * @param   string $role   Role (title, description, image, gtin, price, brand, mpn).
 	 * @return  string '' when none.
 	 */
-	protected static function first_field( array $fields, array $ids ) {
+	protected static function first_field( array $fields, array $ids, $role = '' ) {
+		if ( '' !== $role ) {
+			foreach ( $fields as $field => $spec ) {
+				if ( is_array( $spec ) && isset( $spec['role'] ) && $role === $spec['role'] ) {
+					return (string) $field;
+				}
+			}
+		}
 		foreach ( $ids as $id ) {
 			if ( isset( $fields[ $id ] ) ) {
 				return $id;

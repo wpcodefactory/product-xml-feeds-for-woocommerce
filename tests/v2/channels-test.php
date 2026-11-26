@@ -156,7 +156,9 @@ $merchant_mapping = array(
 	),
 );
 $channels = Alg_WC_PXF_Channels::all();
-$pxf_t( 'Alg_WC_PXF_Channels::all() has the 10 channels', array( 'google', 'meta', 'pinterest', 'microsoft', 'tiktok', 'openai', 'idealo', 'pricerunner', 'skroutz', 'custom' ) === array_keys( $channels ) );
+$pxf_t( 'Alg_WC_PXF_Channels::all() has the 13 channels', array( 'google', 'meta', 'pinterest', 'microsoft', 'tiktok', 'openai', 'idealo', 'pricerunner', 'skroutz', 'bestprice', 'heureka', 'ceneo', 'custom' ) === array_keys( $channels ) );
+// BestPrice, Heureka and Ceneo (4.1) have their own checks and sample files in channels-4.1-test.php.
+$channels = array_diff_key( $channels, array_flip( array( 'bestprice', 'heureka', 'ceneo' ) ) );
 $pxf_t( 'Alg_WC_PXF_Channels::get() unknown id gives null', null === Alg_WC_PXF_Channels::get( 'nope' ) && is_array( Alg_WC_PXF_Channels::get( 'google' ) ) );
 foreach ( $channels as $cid => $spec ) {
 	$config = array( 'channel' => $cid, 'country' => ( 'openai' === $cid ? 'US' : 'DE' ), 'mapping' => ( isset( $merchant_mapping[ $cid ] ) ? $merchant_mapping[ $cid ] : array() ) );

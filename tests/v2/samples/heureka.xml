@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SHOP>
+	<SHOPITEM>
+		<ITEM_ID>14</ITEM_ID>
+		<PRODUCTNAME>Beanie</PRODUCTNAME>
+		<PRODUCT>Beanie</PRODUCT>
+		<DESCRIPTION>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/beanie/</URL>
+		<IMGURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/beanie-2.jpg</IMGURL>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg</IMGURL_ALTERNATIVE>
+		<PRICE_VAT>18.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<MANUFACTURER>Northwind Test Brand</MANUFACTURER>
+		<CATEGORYTEXT>PXF41 Outer | PXF41 Inner</CATEGORYTEXT>
+		<EAN>4006381333979</EAN>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Red</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>51</ITEM_ID>
+		<PRODUCTNAME>Salt &amp; Pepper Grinder &lt;Set of 2&gt; &quot;Chef&quot; edition</PRODUCTNAME>
+		<PRODUCT>Salt &amp; Pepper Grinder &lt;Set of 2&gt; &quot;Chef&quot; edition</PRODUCT>
+		<DESCRIPTION>Uses &lt;ceramic&gt; burrs. 5 &gt; 3. Tom &amp; Jerry approved.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/salt-pepper-grinder-chef-edition/</URL>
+		<PRICE_VAT>19.90</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<EAN>4006381333931</EAN>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>58</ITEM_ID>
+		<PRODUCTNAME>Clearance Throw Blanket</PRODUCTNAME>
+		<PRODUCT>Clearance Throw Blanket</PRODUCT>
+		<DESCRIPTION>Long description for the feed.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/clearance-throw-blanket/</URL>
+		<PRICE_VAT>29.50</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<EAN>4006381333948</EAN>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>55</ITEM_ID>
+		<PRODUCTNAME>מגבת חוף כחולה</PRODUCTNAME>
+		<PRODUCT>מגבת חוף כחולה</PRODUCT>
+		<DESCRIPTION>Long description for the feed.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/%d7%9e%d7%92%d7%91%d7%aa-%d7%97%d7%95%d7%a3-%d7%9b%d7%97%d7%95%d7%9c%d7%94/</URL>
+		<PRICE_VAT>19.90</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>57</ITEM_ID>
+		<PRODUCTNAME>Out of Stock Lantern</PRODUCTNAME>
+		<PRODUCT>Out of Stock Lantern</PRODUCT>
+		<DESCRIPTION>Long description for the feed.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/out-of-stock-lantern/</URL>
+		<PRICE_VAT>19.90</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>66</ITEM_ID>
+		<PRODUCTNAME>Merino Crew Sweater - S, Navy</PRODUCTNAME>
+		<PRODUCT>Merino Crew Sweater - S, Navy</PRODUCT>
+		<URL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Navy</URL>
+		<PRICE_VAT>79.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<ITEMGROUP_ID>65</ITEMGROUP_ID>
+		<PARAM>
+			<PARAM_NAME>Size</PARAM_NAME>
+			<VAL>S</VAL>
+		</PARAM>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Navy</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>67</ITEM_ID>
+		<PRODUCTNAME>Merino Crew Sweater - S, Olive</PRODUCTNAME>
+		<PRODUCT>Merino Crew Sweater - S, Olive</PRODUCT>
+		<URL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Olive</URL>
+		<PRICE_VAT>79.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<ITEMGROUP_ID>65</ITEMGROUP_ID>
+		<PARAM>
+			<PARAM_NAME>Size</PARAM_NAME>
+			<VAL>S</VAL>
+		</PARAM>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Olive</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>68</ITEM_ID>
+		<PRODUCTNAME>Merino Crew Sweater - S, Sand</PRODUCTNAME>
+		<PRODUCT>Merino Crew Sweater - S, Sand</PRODUCT>
+		<URL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_size=S&amp;attribute_color=Sand</URL>
+		<PRICE_VAT>79.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Feed edge cases</CATEGORYTEXT>
+		<ITEMGROUP_ID>65</ITEMGROUP_ID>
+		<PARAM>
+			<PARAM_NAME>Size</PARAM_NAME>
+			<VAL>S</VAL>
+		</PARAM>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Sand</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>27</ITEM_ID>
+		<PRODUCTNAME>Hoodie - Red, No</PRODUCTNAME>
+		<PRODUCT>Hoodie - Red, No</PRODUCT>
+		<DESCRIPTION>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=red&amp;attribute_logo=No</URL>
+		<IMGURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg</IMGURL>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg</IMGURL_ALTERNATIVE>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg</IMGURL_ALTERNATIVE>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg</IMGURL_ALTERNATIVE>
+		<PRICE_VAT>42.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Uncategorized</CATEGORYTEXT>
+		<ITEMGROUP_ID>11</ITEMGROUP_ID>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Red</VAL>
+		</PARAM>
+		<PARAM>
+			<PARAM_NAME>Logo</PARAM_NAME>
+			<VAL>No</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+	<SHOPITEM>
+		<ITEM_ID>28</ITEM_ID>
+		<PRODUCTNAME>Hoodie - Green, No</PRODUCTNAME>
+		<PRODUCT>Hoodie - Green, No</PRODUCT>
+		<DESCRIPTION>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum sagittis orci ac odio dictum tincidunt. Donec ut metus leo. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Sed luctus, dui eu sagittis sodales, nulla nibh sagittis augue, vel porttitor diam enim non metus. Vestibulum aliquam augue neque. Phasellus tincidunt odio eget ullamcorper efficitur. Cras placerat ut turpis pellentesque vulputate. Nam sed consequat tortor. Curabitur finibus sapien dolor. Ut eleifend tellus nec erat pulvinar dignissim. Nam non arcu purus. Vivamus et massa massa.</DESCRIPTION>
+		<URL>http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=green&amp;attribute_logo=No</URL>
+		<IMGURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg</IMGURL>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg</IMGURL_ALTERNATIVE>
+		<IMGURL_ALTERNATIVE>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg</IMGURL_ALTERNATIVE>
+		<PRICE_VAT>45.00</PRICE_VAT>
+		<VAT>0%</VAT>
+		<CATEGORYTEXT>Uncategorized</CATEGORYTEXT>
+		<ITEMGROUP_ID>11</ITEMGROUP_ID>
+		<PARAM>
+			<PARAM_NAME>Color</PARAM_NAME>
+			<VAL>Green</VAL>
+		</PARAM>
+		<PARAM>
+			<PARAM_NAME>Logo</PARAM_NAME>
+			<VAL>No</VAL>
+		</PARAM>
+		<DELIVERY_DATE>0</DELIVERY_DATE>
+	</SHOPITEM>
+</SHOP>

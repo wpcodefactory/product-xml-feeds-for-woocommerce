@@ -17,15 +17,23 @@
  *   (head elements directly in the root element, before the wrap, as Skroutz created_at).
  * - xml 'cdata': array of fields whose text the channel's own examples wrap in CDATA (optional for writers).
  * - csv 'separator' (',' or "\t") and per field 'list_sep' for list values inside one cell.
+ * - Per field 'xml_attr' (true or an attribute name): written as an attribute of the item element (Ceneo o@id).
+ * - Per field 'xml_path' ("imgs/main@url", "attrs/a[name=Marka]", "desc"): where the value goes inside the item; "@x"
+ *   puts the value in attribute x, "[k=v]" adds a fixed attribute. Both need Alg_WC_PXF_Writer_XML_Shaped (picked
+ *   through the alg_wc_pxf_writer_class filter, see writer_class()).
+ * - Per field 'role' (title, description, image, gtin, price, brand, mpn): tells the validator which field holds
+ *   that value when the channel uses its own names (Heureka PRODUCTNAME, Ceneo main).
+ * - Per field 'gtin_lengths' (array of digit counts): the EAN lengths the channel accepts (Heureka 13; Ceneo 8, 13).
+ * - Per field 'path_sep': separator of the category path instead of " > " (Heureka " | ", Ceneo "/", BestPrice "->").
  *
  * Field definition keys: 'label', 'required' (true|false|'recommended'|'conditional'), 'when' (no_gtin, variation,
  * apparel, sale, preorder, energy_label, country:XX), 'group', 'max', 'max_words', 'allowed', 'unit' ('currency' =
- * "12.00 EUR", 'decimal' = "12.00", 'integer'), 'list' (repeated element / array), 'list_max', 'list_sep', 'children'
+ * "12.00 EUR", 'decimal' = "12.00", 'integer', 'percent' = "21%", 'comma_list' = "S,M,L"), 'list' (repeated element / array), 'list_max', 'list_sep', 'children'
  * (sub-attributes: child => field definition), 'json' ('bool' = write true/false as JSON booleans), 'list_item'
  * (element name of each entry of a list of sub-attribute arrays), 'source' (array( 'type' => 'field|attribute|meta|
  * taxonomy|static|placeholder', 'key' => '', 'value' => '' )).
  *
- * @version 4.0.0
+ * @version 4.1.0
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -40,10 +48,10 @@ class Alg_WC_PXF_Channels {
 	/**
 	 * Channel ids in picker order. Each has specs/<id>.php.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 */
-	const IDS = array( 'google', 'meta', 'pinterest', 'microsoft', 'tiktok', 'openai', 'idealo', 'pricerunner', 'skroutz', 'custom' );
+	const IDS = array( 'google', 'meta', 'pinterest', 'microsoft', 'tiktok', 'openai', 'idealo', 'pricerunner', 'skroutz', 'bestprice', 'heureka', 'ceneo', 'custom' );
 
 	/**
 	 * Loaded specs, per locale (labels are translated).
@@ -203,6 +211,49 @@ class Alg_WC_PXF_Channels {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * has_shape: whether a channel writes some fields as item attributes or nested paths (xml_attr, xml_path).
+	 *
+	 * @version 4.1.0
+	 * @since   4.1.0
+	 *
+	 * @param   array $spec Channel spec.
+	 * @return  bool
+	 */
+	static function has_shape( $spec ) {
+		if ( ! is_array( $spec ) || empty( $spec['fields'] ) || ! is_array( $spec['fields'] ) ) {
+			return false;
+		}
+		foreach ( $spec['fields'] as $def ) {
+			if ( is_array( $def ) && ( ! empty( $def['xml_attr'] ) || ! empty( $def['xml_path'] ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * writer_class: the XML writer that knows xml_attr and xml_path, for channels that use them (Ceneo).
+	 *
+	 * Hooked to alg_wc_pxf_writer_class. The class file is loaded only here, when the engine (and so the base XML
+	 * writer) is already loaded.
+	 *
+	 * @version 4.1.0
+	 * @since   4.1.0
+	 *
+	 * @param   string $class   Writer class picked so far.
+	 * @param   string $format  File format.
+	 * @param   array  $channel Channel spec.
+	 * @return  string
+	 */
+	static function writer_class( $class, $format, $channel ) {
+		if ( 'xml' !== $format || 'Alg_WC_PXF_Writer_XML' !== $class || ! class_exists( 'Alg_WC_PXF_Writer_XML' ) || ! self::has_shape( $channel ) ) {
+			return $class;
+		}
+		require_once __DIR__ . '/class-alg-wc-pxf-writer-xml-shaped.php';
+		return 'Alg_WC_PXF_Writer_XML_Shaped';
 	}
 
 	/**

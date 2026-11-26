@@ -413,8 +413,34 @@ class Alg_WC_PXF_Product_Data {
 	 * @param   mixed $value Number.
 	 * @return  string
 	 */
-	static function decimal( $value ) {
-		return ( '' === (string) $value || ! is_numeric( $value ) ? '' : number_format( (float) $value, 2, '.', '' ) );
+	static function decimal( $value, $decimals = 2 ) {
+		return ( '' === (string) $value || ! is_numeric( $value ) ? '' : number_format( (float) $value, max( 0, (int) $decimals ), '.', '' ) );
+	}
+
+	/**
+	 * currency_decimals: decimals of a currency in feeds (ISO 4217: JPY 0, KWD 3, most 2).
+	 *
+	 * @version 4.1.0
+	 * @since   4.1.0
+	 *
+	 * @param   string $code Currency code.
+	 * @return  int
+	 */
+	static function currency_decimals( $code ) {
+		$code     = strtoupper( (string) $code );
+		$decimals = 2;
+		if ( in_array( $code, array( 'BIF', 'CLP', 'DJF', 'GNF', 'ISK', 'JPY', 'KMF', 'KRW', 'PYG', 'RWF', 'UGX', 'UYI', 'VND', 'VUV', 'XAF', 'XOF', 'XPF' ), true ) ) {
+			$decimals = 0;
+		} elseif ( in_array( $code, array( 'BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND' ), true ) ) {
+			$decimals = 3;
+		}
+		/**
+		 * Decimals for prices in this currency in feeds.
+		 *
+		 * @param int    $decimals Decimals.
+		 * @param string $code     Currency code.
+		 */
+		return (int) apply_filters( 'alg_wc_pxf_currency_decimals', $decimals, $code );
 	}
 
 	/**

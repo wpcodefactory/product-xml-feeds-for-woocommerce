@@ -344,6 +344,14 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 		Alg_WC_PXF_Admin_UI::setting( __( 'File type', 'product-xml-feeds-for-woocommerce' ), '', $ctl . '</select>', 'pxf-format' );
 	}
 	Alg_WC_PXF_Admin_UI::setting( __( 'Compress the file (gzip)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Only when the channel asks for it.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'config[gzip]', ! empty( $config['gzip'] ), __( 'Compress the file (gzip)', 'product-xml-feeds-for-woocommerce' ) ) );
+	/**
+	 * More rows for this feed's "Schedule and file" tab (Pro modules). Fields named config[...] are saved with the feed
+	 * (sanitize them on `alg_wc_pxf_sanitize_config` and `alg_wc_pxf_admin_sanitize_config`).
+	 *
+	 * @param int   $feed_id Feed id.
+	 * @param array $config  Feed config.
+	 */
+	do_action( 'alg_wc_pxf_feed_settings_rows', $feed_id, $config );
 	?>
 </section>
 <?php if ( ! $is_pro ) : ?>

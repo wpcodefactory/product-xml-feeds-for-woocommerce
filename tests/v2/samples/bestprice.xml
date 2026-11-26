@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="ISO-8859-7"?>
+<store>
+	<date>2026-11-26 09:55</date>
+	<products>
+		<product>
+			<productId>14</productId>
+			<title>Beanie</title>
+			<productURL>http://127.0.0.1:8096/product/beanie/</productURL>
+			<imageURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/beanie-2.jpg</imageURL>
+			<imagesURL>
+				<img1>http://127.0.0.1:8096/wp-content/uploads/2026/11/beanie-2.jpg</img1>
+				<img2>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg</img2>
+			</imagesURL>
+			<price>18.00</price>
+			<category_path>PXF41 Outer-&gt;PXF41 Inner</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<brand>Northwind Test Brand</brand>
+			<EAN>4006381333979</EAN>
+			<color>Red</color>
+			<weight>0.2 lb</weight>
+		</product>
+		<product>
+			<productId>51</productId>
+			<title>Salt &amp; Pepper Grinder &lt;Set of 2&gt; &quot;Chef&quot; edition</title>
+			<productURL>http://127.0.0.1:8096/product/salt-pepper-grinder-chef-edition/</productURL>
+			<price>19.90</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<EAN>4006381333931</EAN>
+		</product>
+		<product>
+			<productId>58</productId>
+			<title>Clearance Throw Blanket</title>
+			<productURL>http://127.0.0.1:8096/product/clearance-throw-blanket/</productURL>
+			<price>29.50</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<EAN>4006381333948</EAN>
+		</product>
+		<product>
+			<productId>55</productId>
+			<title>&#x5DE;&#x5D2;&#x5D1;&#x5EA; &#x5D7;&#x5D5;&#x5E3; &#x5DB;&#x5D7;&#x5D5;&#x5DC;&#x5D4;</title>
+			<productURL>http://127.0.0.1:8096/product/%d7%9e%d7%92%d7%91%d7%aa-%d7%97%d7%95%d7%a3-%d7%9b%d7%97%d7%95%d7%9c%d7%94/</productURL>
+			<price>19.90</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+		</product>
+		<product>
+			<productId>57</productId>
+			<title>Out of Stock Lantern</title>
+			<productURL>http://127.0.0.1:8096/product/out-of-stock-lantern/</productURL>
+			<price>19.90</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Εξαντλήθηκε</availability>
+			<stock>N</stock>
+		</product>
+		<product>
+			<productId>65-navy</productId>
+			<title>Merino Crew Sweater Navy</title>
+			<productURL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_color=navy</productURL>
+			<price>79.00</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<size>S,M,L,XL</size>
+			<color>Navy</color>
+		</product>
+		<product>
+			<productId>65-olive</productId>
+			<title>Merino Crew Sweater Olive</title>
+			<productURL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_color=olive</productURL>
+			<price>79.00</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<size>S,M,XL</size>
+			<color>Olive</color>
+		</product>
+		<product>
+			<productId>65-sand</productId>
+			<title>Merino Crew Sweater Sand</title>
+			<productURL>http://127.0.0.1:8096/product/merino-crew-sweater/?attribute_color=sand</productURL>
+			<price>79.00</price>
+			<category_path>Feed edge cases</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<size>S,M,L,XL</size>
+			<color>Sand</color>
+		</product>
+		<product>
+			<productId>11-18</productId>
+			<title>Hoodie Red</title>
+			<productURL>http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=red</productURL>
+			<imageURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg</imageURL>
+			<imagesURL>
+				<img1>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-2.jpg</img1>
+				<img2>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg</img2>
+				<img3>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg</img3>
+				<img4>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg</img4>
+			</imagesURL>
+			<price>42.00</price>
+			<category_path>Uncategorized</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<color>Red</color>
+			<weight>1.5 lb</weight>
+		</product>
+		<product>
+			<productId>11-17</productId>
+			<title>Hoodie Green</title>
+			<productURL>http://127.0.0.1:8096/product/hoodie/?attribute_pa_color=green</productURL>
+			<imageURL>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg</imageURL>
+			<imagesURL>
+				<img1>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-green-1.jpg</img1>
+				<img2>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-blue-1.jpg</img2>
+				<img3>http://127.0.0.1:8096/wp-content/uploads/2026/11/hoodie-with-logo-2.jpg</img3>
+			</imagesURL>
+			<price>45.00</price>
+			<category_path>Uncategorized</category_path>
+			<availability>Σε απόθεμα</availability>
+			<stock>Y</stock>
+			<color>Green</color>
+			<weight>1.5 lb</weight>
+		</product>
+	</products>
+</store>

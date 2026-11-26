@@ -7,7 +7,7 @@
  * of child arrays (each written as the field's 'list_item' element, e.g. Skroutz variations > variation);
  * a field with 'json' => 'bool' holds 'true' or 'false'. Empty fields are left out.
  *
- * @version 4.0.0
+ * @version 4.1.0
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -22,7 +22,7 @@ class Alg_WC_PXF_Mapper {
 	/**
 	 * item.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   array $model   Canonical model (Alg_WC_PXF_Product_Data::model()).
@@ -64,10 +64,10 @@ class Alg_WC_PXF_Mapper {
 
 	/**
 	 * mapping_for: the feed's mapping entry of a field. Saved configs keep field names through sanitize_key() (lower
-	 * case), so mixed-case fields such as "deliveryCosts_dhl" are also looked up that way.
+	 * case), so "PRODUCTNAME" or "deliveryCosts_dhl" are also looked up that way.
 	 *
-	 * @version 4.0.1
-	 * @since   4.0.1
+	 * @version 4.1.0
+	 * @since   4.1.0
 	 *
 	 * @param   array  $mapping Feed mapping.
 	 * @param   string $field   Channel field name.
@@ -243,7 +243,7 @@ class Alg_WC_PXF_Mapper {
 	/**
 	 * field_value: one field (with children or a list of children).
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   string $field   Field name.
@@ -255,9 +255,14 @@ class Alg_WC_PXF_Mapper {
 	 * @return  mixed
 	 */
 	static function field_value( $field, $def, $map, $model, $channel, $config ) {
-		// List of sub-attribute arrays (Skroutz variations).
+		// List of sub-attribute arrays (Skroutz variations from the model, Heureka PARAM rows from the field's source).
 		if ( ! empty( $def['children'] ) && ! empty( $def['list'] ) ) {
-			$rows = ( isset( $model[ '_' . $field ] ) ? (array) $model[ '_' . $field ] : array() );
+			if ( isset( $model[ '_' . $field ] ) ) {
+				$rows = (array) $model[ '_' . $field ];
+			} else {
+				$rows = ( ! empty( $def['source'] ) ? self::resolve( $def['source'], $model, $config, $field ) : array() );
+				$rows = ( is_array( $rows ) ? array_values( array_filter( $rows, 'is_array' ) ) : array() );
+			}
 			$out  = array();
 			foreach ( $rows as $row_model ) {
 				$row = array();
@@ -314,11 +319,18 @@ class Alg_WC_PXF_Mapper {
 		if ( is_string( $value ) && '' !== $value ) {
 			if ( 'currency' === $unit && is_numeric( $value ) ) {
 				$currency = ( '' !== $model['currency'] ? $model['currency'] : get_woocommerce_currency() );
-				$value    = Alg_WC_PXF_Product_Data::decimal( $value ) . ' ' . $currency;
+				$value    = Alg_WC_PXF_Product_Data::decimal( $value, Alg_WC_PXF_Product_Data::currency_decimals( $currency ) ) . ' ' . $currency;
 			} elseif ( 'decimal' === $unit && is_numeric( $value ) ) {
 				$value = Alg_WC_PXF_Product_Data::decimal( $value );
 			} elseif ( 'integer' === $unit && is_numeric( $value ) ) {
 				$value = (string) (int) round( (float) $value );
+			} elseif ( 'percent' === $unit && is_numeric( $value ) ) {
+				$value = rtrim( rtrim( number_format( (float) $value, 2, '.', '' ), '0' ), '.' ) . '%';
+			} elseif ( 'comma_list' === $unit ) {
+				$value = implode( ',', array_filter( array_map( 'trim', explode( ',', $value ) ), 'strlen' ) );
+			}
+			if ( ! empty( $def['path_sep'] ) && is_string( $value ) ) {
+				$value = str_replace( ' > ', (string) $def['path_sep'], $value );
 			}
 		} elseif ( is_int( $value ) || is_float( $value ) ) {
 			$value = ( 'integer' === $unit ? (string) (int) $value : (string) $value );
@@ -420,7 +432,7 @@ class Alg_WC_PXF_Mapper {
 	/**
 	 * virtual: computed values the specs use besides the model keys.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   string $key    Key.
@@ -451,6 +463,37 @@ class Alg_WC_PXF_Mapper {
 				}
 				$from = ( 'lb' === $parts[1] ? 'lbs' : $parts[1] );
 				return (string) round( wc_get_weight( (float) $parts[0], 'g', $from ) );
+			case 'weight_kg':
+				// Kilograms with a dot, up to 3 decimals (Ceneo weight).
+				$parts = explode( ' ', (string) $model['weight'], 2 );
+				if ( 2 !== count( $parts ) ) {
+					return '';
+				}
+				$from = ( 'lb' === $parts[1] ? 'lbs' : $parts[1] );
+				$kg   = round( (float) wc_get_weight( (float) $parts[0], 'kg', $from ), 3 );
+				return ( $kg > 0 ? rtrim( rtrim( number_format( $kg, 3, '.', '' ), '0' ), '.' ) : '' );
+			case 'in_stock_yn':
+				// Y in stock, N out of stock, '' otherwise (BestPrice stock).
+				return ( 'in_stock' === $model['availability'] ? 'Y' : ( 'out_of_stock' === $model['availability'] ? 'N' : '' ) );
+			case 'images_numbered':
+				// img1, img2, ... of every image, main first; empty when there is only the main image (BestPrice imagesURL).
+				$images = array_values( array_unique( array_filter( array_merge( array( $model['image_link'] ), (array) $model['additional_image_links'] ), 'strlen' ) ) );
+				$out    = array();
+				if ( count( $images ) > 1 ) {
+					foreach ( $images as $i => $url ) {
+						$out[ 'img' . ( $i + 1 ) ] = $url;
+					}
+				}
+				return $out;
+			case 'attribute_rows':
+				// Product attributes as rows of name and value (Heureka PARAM).
+				$rows = array();
+				foreach ( (array) $model['attributes'] as $name => $value ) {
+					if ( is_scalar( $value ) && '' !== trim( (string) $value ) && '' !== trim( (string) $name ) ) {
+						$rows[] = array( 'name' => (string) $name, 'value' => (string) $value );
+					}
+				}
+				return $rows;
 			case 'quantity':
 				if ( isset( $model['_quantity'] ) ) {
 					return $model['_quantity'];
@@ -541,7 +584,7 @@ class Alg_WC_PXF_Mapper {
 	 * title / description. Other channels: the AI text goes into their title / description field. A field the merchant
 	 * mapped to another source keeps that source.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.0
 	 * @since   4.0.0
 	 *
 	 * @param   array $item    Item.
@@ -556,7 +599,8 @@ class Alg_WC_PXF_Mapper {
 		foreach ( array( 'title' => 'use_ai_titles', 'description' => 'use_ai_descriptions' ) as $what => $option ) {
 			$text  = (string) $model[ 'ai_' . $what ];
 			$field = (string) $ai[ $what ];
-			if ( empty( $config[ $option ] ) || '' === $text || '' === $field || ! empty( $mapping[ $field ]['type'] ) ) {
+			$map   = self::mapping_for( $mapping, $field );
+			if ( empty( $config[ $option ] ) || '' === $text || '' === $field || ! empty( $map['type'] ) ) {
 				continue;
 			}
 			$structured = 'structured_' . $what;

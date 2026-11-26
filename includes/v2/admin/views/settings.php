@@ -32,6 +32,15 @@ Alg_WC_PXF_Admin_UI::page_head(
 		Alg_WC_PXF_Admin_UI::setting( __( 'Feed files folder', 'product-xml-feeds-for-woocommerce' ), '<span class="code">' . esc_html( str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( $dir ) ) ) . '</span>', Alg_WC_PXF_Admin_UI::chip( $ok ? __( 'Writable', 'product-xml-feeds-for-woocommerce' ) : __( 'Not writable', 'product-xml-feeds-for-woocommerce' ), $ok ? 'ok' : 'bad' ) );
 		?>
 	</section>
+	<?php
+	/**
+	 * More settings cards for all feeds (Pro modules). Fields named settings[...] are saved through the
+	 * `alg_wc_pxf_admin_save_settings` filter.
+	 *
+	 * @param array $s Current settings.
+	 */
+	do_action( 'alg_wc_pxf_settings_rows', $s );
+	?>
 	<section class="card">
 		<h2 class="section-label"><?php esc_html_e( 'Other screens', 'product-xml-feeds-for-woocommerce' ); ?></h2>
 		<div class="row"><div><p class="row-title"><?php esc_html_e( 'Classic feeds', 'product-xml-feeds-for-woocommerce' ); ?></p><div class="row-meta"><?php esc_html_e( 'Feeds made with your own XML template before 4.0. They keep working as they are.', 'product-xml-feeds-for-woocommerce' ); ?></div></div><a class="btn btn-secondary btn-sm" href="<?php echo esc_url( Alg_WC_PXF_Admin::classic_url() ); ?>"><?php esc_html_e( 'Open classic feeds', 'product-xml-feeds-for-woocommerce' ); ?></a></div>
