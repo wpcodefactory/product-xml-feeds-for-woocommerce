@@ -1,9 +1,9 @@
-=== Product XML Feed Manager for WooCommerce - Google Shopping, Social Sites, Skroutz & More ===
+=== Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI ===
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, aegkr
 Tags: woocommerce, product xml feeds, xml, export
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -190,6 +190,10 @@ This connection is made only when the `convert_currency_from` and `convert_curre
 Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds made with earlier versions are listed there too.
 
 == Changelog ==
+
+= 4.0.1 - 26/11/2026 =
+* Tweak - New plugin name: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI.
+* Dev - WPFactory AI - Library updated (to v1.8.0): the AI Credits screen styled under the WPFactory menu.
 
 = 4.0.0 - 26/11/2026 =
 * New - Product Feeds screen with ready feeds for Google Shopping, Meta, Pinterest, Microsoft, TikTok catalog, ChatGPT shopping, idealo, PriceRunner and Skroutz.

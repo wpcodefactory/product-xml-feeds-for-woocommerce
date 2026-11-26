@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Client {
 
-	const VERSION = '1.7.0';
+	const VERSION = '1.8.0';
 
 	/**
 	 * The one instance.

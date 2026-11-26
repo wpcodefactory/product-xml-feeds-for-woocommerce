@@ -252,7 +252,7 @@ final class Alg_WC_Product_XML_Feeds {
 		$wpfactory_admin_menu->move_wc_settings_tab_to_wpfactory_menu( array(
 			'wc_settings_tab_id' => 'alg_wc_product_xml_feeds',
 			'menu_title'         => __( 'Product XML Feeds', 'product-xml-feeds-for-woocommerce' ),
-			'page_title'         => __( 'Product XML Feed Manager for WooCommerce', 'product-xml-feeds-for-woocommerce' ),
+			'page_title'         => __( 'Product XML Feeds for WooCommerce', 'product-xml-feeds-for-woocommerce' ),
 			'plugin_icon'        => array(
 				'get_url_method'    => 'wporg_plugins_api',
 				'wporg_plugin_slug' => 'product-xml-feeds-for-woocommerce',

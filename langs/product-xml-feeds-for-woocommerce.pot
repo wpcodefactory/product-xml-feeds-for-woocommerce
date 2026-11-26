@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product XML Feed Manager for WooCommerce - Google Shopping, Social Sites, Skroutz & More 4.0.0\n"
+"Project-Id-Version: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI 4.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-xml-feeds-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T07:34:16+00:00\n"
+"POT-Creation-Date: 2026-11-26T09:23:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-xml-feeds-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: product-xml-feeds-for-woocommerce.php
-msgid "Product XML Feed Manager for WooCommerce - Google Shopping, Social Sites, Skroutz & More"
+msgid "Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -101,7 +101,7 @@ msgid "Product XML Feeds"
 msgstr ""
 
 #: includes/class-alg-wc-product-xml-feeds.php:255
-msgid "Product XML Feed Manager for WooCommerce"
+msgid "Product XML Feeds for WooCommerce"
 msgstr ""
 
 #. Translators: %d: Feed number.
@@ -3057,7 +3057,7 @@ msgid "A batch stopped before it finished."
 msgstr ""
 
 #: includes/v2/engine/class-alg-wc-pxf-feeds.php:92
-#: includes/v2/engine/class-alg-wc-pxf-feeds.php:491
+#: includes/v2/engine/class-alg-wc-pxf-feeds.php:490
 msgid "Product feed"
 msgstr ""
 

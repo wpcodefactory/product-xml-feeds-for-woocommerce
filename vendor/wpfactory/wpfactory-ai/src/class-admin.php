@@ -41,6 +41,8 @@ final class Admin {
 	 */
 	public static function boot() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 20 );
+		add_action( 'admin_menu', array( __CLASS__, 'pin_menu' ), PHP_INT_MAX );
+		add_action( 'admin_head', array( __CLASS__, 'menu_css' ) );
 		add_action( 'admin_page_access_denied', array( __CLASS__, 'redirect_old_address' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
@@ -78,16 +80,70 @@ final class Admin {
 
 		self::$parent = (string) apply_filters( 'wpfactory_ai_menu_parent', $parent );
 
-		$hook = add_submenu_page(
+		$title = __( 'AI Credits', 'wpfactory-ai' );
+		$hook  = add_submenu_page(
 			self::$parent,
-			__( 'AI Credits', 'wpfactory-ai' ),
-			__( 'AI Credits', 'wpfactory-ai' ),
+			$title,
+			self::WPFACTORY_MENU === self::$parent ? self::menu_icon() . esc_html( $title ) : $title,
 			(string) apply_filters( 'wpfactory_ai_capability', 'manage_options' ),
 			self::SLUG,
 			array( __CLASS__, 'render' )
 		);
 
 		self::$hook = is_string( $hook ) ? $hook : '';
+	}
+
+	/**
+	 * The sparkle shown before "AI Credits" in the WPFactory menu.
+	 *
+	 * @return string
+	 */
+	private static function menu_icon() {
+		return '<svg class="wpfai-menu-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">' .
+			'<path d="M5.5 0Q6.2 4.8 11 5.5Q6.2 6.2 5.5 11Q4.8 6.2 0 5.5Q4.8 4.8 5.5 0Z" fill="currentColor"/>' .
+			'<path d="M11.5 8.5Q11.85 11.15 14 11.5Q11.85 11.85 11.5 14Q11.15 11.85 9 11.5Q11.15 11.15 11.5 8.5Z" fill="currentColor"/>' .
+			'</svg>';
+	}
+
+	/**
+	 * Keeps AI Credits at the end of the WPFactory menu, just above My Plugins when that is there, after every
+	 * plugin has added its items. Only reorders.
+	 */
+	public static function pin_menu() {
+		global $submenu;
+		if ( '' === self::$hook || self::WPFACTORY_MENU !== self::$parent || empty( $submenu[ self::$parent ] ) || ! is_array( $submenu[ self::$parent ] ) ) {
+			return;
+		}
+		$items = $submenu[ self::$parent ];
+		foreach ( array( self::SLUG, 'wpfactory-my-plugins' ) as $slug ) {
+			foreach ( $items as $key => $item ) {
+				if ( isset( $item[2] ) && $slug === $item[2] ) {
+					unset( $items[ $key ] );
+					$items[] = $item;
+					break;
+				}
+			}
+		}
+		$submenu[ self::$parent ] = array_values( $items ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reorders, nothing is removed.
+	}
+
+	/**
+	 * Makes AI Credits stand out in the WPFactory menu like My Plugins: a divider above, tool blue, white on hover and
+	 * when open. When My Plugins follows, the two share that one divider.
+	 */
+	public static function menu_css() {
+		if ( '' === self::$hook || self::WPFACTORY_MENU !== self::$parent ) {
+			return;
+		}
+		$a  = '#adminmenu .wp-submenu a[href$="page=' . self::SLUG . '"]';
+		$mp = '#adminmenu .wp-submenu li:has(> a[href$="page=' . self::SLUG . '"]) + li > a[href$="page=wpfactory-my-plugins"]';
+		echo '<style id="wpfai-menu-css">' .
+			$a . '{position:relative;margin-top:13px;color:#6BBFFF;font-weight:600}' . // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
+			$a . '::before{content:"";position:absolute;left:0;right:0;top:-7px;height:1px;background:rgba(255,255,255,.15)}' . // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
+			$a . ':hover,' . $a . ':focus,' . $a . '.current{color:#FFFFFF}' . // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
+			$a . ' .wpfai-menu-icon{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}' . // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
+			$mp . '{margin-top:0}' . $mp . '::before{display:none}' . // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
+			'</style>' . "\n";
 	}
 
 	/**
