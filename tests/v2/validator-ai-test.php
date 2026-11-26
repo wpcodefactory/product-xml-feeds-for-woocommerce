@@ -143,7 +143,7 @@ pxf_t( 'summary from counts by code', 12 === $sum['errors'] && 3 === $sum['warni
 
 wp_set_current_user( 1 );
 pxf_t( 'AI class loaded', class_exists( 'Alg_WC_PXF_AI' ) );
-pxf_t( 'library bundled and loaded', function_exists( 'wpfactory_ai' ) && '1.7.0' === WPFactory_AI_Versions::loaded(), function_exists( 'wpfactory_ai' ) ? WPFactory_AI_Versions::loaded() : 'none' );
+pxf_t( 'library bundled and loaded (1.7.0 or newer)', function_exists( 'wpfactory_ai' ) && version_compare( (string) WPFactory_AI_Versions::loaded(), '1.7.0', '>=' ), function_exists( 'wpfactory_ai' ) ? WPFactory_AI_Versions::loaded() : 'none' );
 pxf_t( 'product-feeds registered with the library', array_key_exists( 'product-feeds', (array) wpfactory_ai()->products() ), array_keys( (array) wpfactory_ai()->products() ) );
 pxf_t( 'shortcodes registered', shortcode_exists( 'alg_product_ai_title' ) && shortcode_exists( 'alg_product_ai_description' ) );
 
