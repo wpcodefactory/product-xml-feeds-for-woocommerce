@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product XML Feeds for WooCommerce 4.0.1\n"
+"Project-Id-Version: Product XML Feeds for WooCommerce 4.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-xml-feeds-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T10:59:38+00:00\n"
+"POT-Creation-Date: 2026-11-28T21:38:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-xml-feeds-for-woocommerce\n"
@@ -307,24 +307,30 @@ msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:776
 #: includes/v2/admin/views/edit.php:142
+#: includes/v2/channels/specs/bestprice.php:49
+#: includes/v2/channels/specs/ceneo.php:48
 #: includes/v2/channels/specs/google.php:41
+#: includes/v2/channels/specs/heureka.php:49
 #: includes/v2/channels/specs/idealo.php:35
 #: includes/v2/channels/specs/openai.php:35
 #: includes/v2/channels/specs/pricerunner.php:33
 #: includes/v2/channels/specs/skroutz.php:48
 #: includes/v2/channels/specs/tiktok.php:43
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:583
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:620
 msgid "Product ID"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:777
+#: includes/v2/channels/specs/bestprice.php:50
+#: includes/v2/channels/specs/ceneo.php:56
 #: includes/v2/channels/specs/google.php:42
+#: includes/v2/channels/specs/heureka.php:50
 #: includes/v2/channels/specs/idealo.php:36
 #: includes/v2/channels/specs/openai.php:36
 #: includes/v2/channels/specs/pricerunner.php:34
 #: includes/v2/channels/specs/skroutz.php:49
 #: includes/v2/channels/specs/tiktok.php:44
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:584
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:621
 msgid "Title"
 msgstr ""
 
@@ -825,7 +831,7 @@ msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:78
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:172
-#: includes/v2/admin/views/settings.php:37
+#: includes/v2/admin/views/settings.php:46
 msgid "Classic feeds"
 msgstr ""
 
@@ -883,12 +889,12 @@ msgid "Select the link and copy it by hand."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:295
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:482
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:487
 msgid "Saved."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:296
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:487
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:492
 msgid "Something went wrong. Nothing was changed."
 msgstr ""
 
@@ -911,7 +917,7 @@ msgid "Feed updated: %1$s products, %2$s left out."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:307
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:484
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:489
 msgid "Update started. You can leave this page."
 msgstr ""
 
@@ -988,25 +994,25 @@ msgstr ""
 msgid "Delete this feed? The file stops working for the channel. Classic feeds are not touched."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:463
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:519
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:468
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:524
 msgid "Sorry, you are not allowed to manage feeds."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:483
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:488
 msgid "Feed created. The first file is being built now."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:485
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:490
 msgid "Feed deleted."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:486
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:491
 msgid "Template copied into this new feed. Your classic feed is unchanged and keeps its link. This feed has its own link: use it when you are ready."
 msgstr ""
 
 #. translators: %s: list of classic settings.
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:503
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:508
 #, php-format
 msgid "Not copied (no match in new feeds): %s."
 msgstr ""
@@ -1135,7 +1141,7 @@ msgstr ""
 #: includes/v2/admin/views/categories.php:30
 #: includes/v2/channels/specs/google.php:77
 #: includes/v2/channels/specs/tiktok.php:55
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:602
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:639
 msgid "Google category"
 msgstr ""
 
@@ -1171,7 +1177,7 @@ msgstr ""
 
 #. translators: 1: matched, 2: total.
 #: includes/v2/admin/views/categories.php:50
-#: includes/v2/admin/views/edit.php:354
+#: includes/v2/admin/views/edit.php:362
 msgid "Save"
 msgstr ""
 
@@ -1281,13 +1287,15 @@ msgid "AI title (approved)"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:143
+#: includes/v2/channels/specs/ceneo.php:59
 #: includes/v2/channels/specs/google.php:49
+#: includes/v2/channels/specs/heureka.php:52
 #: includes/v2/channels/specs/idealo.php:51
 #: includes/v2/channels/specs/openai.php:37
 #: includes/v2/channels/specs/pricerunner.php:48
 #: includes/v2/channels/specs/skroutz.php:60
 #: includes/v2/channels/specs/tiktok.php:45
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:585
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:622
 msgid "Description"
 msgstr ""
 
@@ -1300,7 +1308,10 @@ msgid "AI description (approved)"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:145
+#: includes/v2/channels/specs/bestprice.php:51
+#: includes/v2/channels/specs/ceneo.php:49
 #: includes/v2/channels/specs/google.php:56
+#: includes/v2/channels/specs/heureka.php:53
 #: includes/v2/channels/specs/idealo.php:37
 #: includes/v2/channels/specs/openai.php:38
 #: includes/v2/channels/specs/pricerunner.php:45
@@ -1310,12 +1321,15 @@ msgid "Product page link"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:145
+#: includes/v2/channels/specs/bestprice.php:52
+#: includes/v2/channels/specs/ceneo.php:57
 #: includes/v2/channels/specs/google.php:57
+#: includes/v2/channels/specs/heureka.php:54
 #: includes/v2/channels/specs/openai.php:41
 #: includes/v2/channels/specs/pricerunner.php:46
 #: includes/v2/channels/specs/skroutz.php:51
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:587
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:588
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:624
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:625
 msgid "Main image"
 msgstr ""
 
@@ -1331,7 +1345,7 @@ msgstr ""
 #: includes/v2/channels/specs/google.php:62
 #: includes/v2/channels/specs/openai.php:46
 #: includes/v2/channels/specs/tiktok.php:58
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:590
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:627
 msgid "Sale price"
 msgstr ""
 
@@ -1345,7 +1359,7 @@ msgstr ""
 #: includes/v2/channels/specs/openai.php:52
 #: includes/v2/channels/specs/pricerunner.php:49
 #: includes/v2/channels/specs/tiktok.php:47
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:601
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:638
 msgid "Condition"
 msgstr ""
 
@@ -1355,7 +1369,7 @@ msgstr ""
 
 #: includes/v2/admin/views/edit.php:149
 #: includes/v2/channels/specs/skroutz.php:76
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:594
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:631
 msgid "MPN"
 msgstr ""
 
@@ -1368,6 +1382,9 @@ msgid "Google category (category map)"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:151
+#: includes/v2/channels/specs/bestprice.php:55
+#: includes/v2/channels/specs/ceneo.php:55
+#: includes/v2/channels/specs/heureka.php:60
 #: includes/v2/channels/specs/idealo.php:50
 #: includes/v2/channels/specs/openai.php:53
 #: includes/v2/channels/specs/pricerunner.php:47
@@ -1380,12 +1397,13 @@ msgid "Parent ID (variations)"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:152
+#: includes/v2/channels/specs/bestprice.php:63
 #: includes/v2/channels/specs/google.php:71
 #: includes/v2/channels/specs/idealo.php:54
 #: includes/v2/channels/specs/openai.php:54
 #: includes/v2/channels/specs/skroutz.php:63
 #: includes/v2/channels/specs/tiktok.php:62
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:595
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:632
 msgid "Color"
 msgstr ""
 
@@ -1395,7 +1413,7 @@ msgstr ""
 #: includes/v2/channels/specs/openai.php:55
 #: includes/v2/channels/specs/skroutz.php:72
 #: includes/v2/channels/specs/tiktok.php:63
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:596
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:633
 msgid "Size"
 msgstr ""
 
@@ -1403,7 +1421,7 @@ msgstr ""
 #: includes/v2/channels/specs/google.php:75
 #: includes/v2/channels/specs/openai.php:56
 #: includes/v2/channels/specs/tiktok.php:64
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:597
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:634
 msgid "Material"
 msgstr ""
 
@@ -1411,7 +1429,7 @@ msgstr ""
 #: includes/v2/channels/specs/google.php:73
 #: includes/v2/channels/specs/openai.php:57
 #: includes/v2/channels/specs/tiktok.php:61
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:599
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:636
 msgid "Gender"
 msgstr ""
 
@@ -1419,11 +1437,12 @@ msgstr ""
 #: includes/v2/channels/specs/google.php:74
 #: includes/v2/channels/specs/openai.php:58
 #: includes/v2/channels/specs/tiktok.php:60
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:600
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:637
 msgid "Age group"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:154
+#: includes/v2/channels/specs/bestprice.php:64
 #: includes/v2/channels/specs/openai.php:59
 msgid "Weight"
 msgstr ""
@@ -1706,11 +1725,11 @@ msgstr ""
 msgid "Only when the channel asks for it."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:350
+#: includes/v2/admin/views/edit.php:358
 msgid "Faster updates and more: Pro features"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:354
+#: includes/v2/admin/views/edit.php:362
 msgid "Delete feed"
 msgstr ""
 
@@ -2057,31 +2076,31 @@ msgstr ""
 msgid "Not writable"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:36
+#: includes/v2/admin/views/settings.php:45
 msgid "Other screens"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:37
+#: includes/v2/admin/views/settings.php:46
 msgid "Feeds made with your own XML template before 4.0. They keep working as they are."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:37
+#: includes/v2/admin/views/settings.php:46
 msgid "Open classic feeds"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:40
+#: includes/v2/admin/views/settings.php:49
 msgid "Careful here"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:41
+#: includes/v2/admin/views/settings.php:50
 msgid "Remove feeds and files when the plugin is deleted"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:41
+#: includes/v2/admin/views/settings.php:50
 msgid "Feed settings and files in product-feeds are deleted. Classic feeds are not touched."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:43
+#: includes/v2/admin/views/settings.php:52
 msgid "Save changes"
 msgstr ""
 
@@ -2521,6 +2540,144 @@ msgstr ""
 msgid "AI found no Google category that fits."
 msgstr ""
 
+#: includes/v2/channels/specs/bestprice.php:22
+msgid "BestPrice"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:23
+#: includes/v2/channels/specs/ceneo.php:22
+#: includes/v2/channels/specs/heureka.php:22
+#: includes/v2/channels/specs/idealo.php:18
+#: includes/v2/channels/specs/pricerunner.php:18
+#: includes/v2/channels/specs/skroutz.php:21
+msgid "Price comparison"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:40
+msgid "XML file for BestPrice.gr. Each color is its own product with its sizes listed; prices include VAT."
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:53
+msgid "All images"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:54
+#: includes/v2/channels/specs/ceneo.php:50
+#: includes/v2/channels/specs/heureka.php:56
+#: includes/v2/channels/specs/idealo.php:38
+#: includes/v2/channels/specs/pricerunner.php:35
+#: includes/v2/channels/specs/skroutz.php:54
+#: includes/v2/channels/specs/skroutz.php:74
+msgid "Price with VAT"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:56
+#: includes/v2/channels/specs/ceneo.php:51
+#: includes/v2/channels/specs/idealo.php:39
+#: includes/v2/channels/specs/pricerunner.php:41
+#: includes/v2/channels/specs/skroutz.php:56
+#: includes/v2/channels/specs/skroutz.php:71
+msgid "Delivery time"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:57
+msgid "In stock (Y or N)"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:58
+#: includes/v2/channels/specs/ceneo.php:60
+#: includes/v2/channels/specs/google.php:65
+#: includes/v2/channels/specs/heureka.php:59
+#: includes/v2/channels/specs/idealo.php:47
+#: includes/v2/channels/specs/openai.php:39
+#: includes/v2/channels/specs/pricerunner.php:42
+#: includes/v2/channels/specs/skroutz.php:57
+#: includes/v2/channels/specs/tiktok.php:51
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:629
+msgid "Brand"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:59
+#: includes/v2/channels/specs/ceneo.php:62
+#: includes/v2/channels/specs/heureka.php:61
+#: includes/v2/channels/specs/idealo.php:48
+#: includes/v2/channels/specs/skroutz.php:59
+#: includes/v2/channels/specs/skroutz.php:77
+msgid "EAN"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:60
+#: includes/v2/channels/specs/google.php:67
+#: includes/v2/channels/specs/openai.php:51
+#: includes/v2/channels/specs/skroutz.php:58
+#: includes/v2/channels/specs/tiktok.php:54
+msgid "Manufacturer part number (MPN)"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:61
+#: includes/v2/channels/specs/ceneo.php:63
+#: includes/v2/channels/specs/heureka.php:62
+msgid "ISBN (books)"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:62
+#: includes/v2/channels/specs/skroutz.php:62
+msgid "Sizes"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:65
+#: includes/v2/channels/specs/pricerunner.php:39
+#: includes/v2/channels/specs/skroutz.php:65
+msgid "Shipping cost"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:66
+msgid "Warranty by"
+msgstr ""
+
+#: includes/v2/channels/specs/bestprice.php:67
+msgid "Warranty months"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:21
+msgid "Ceneo"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:38
+msgid "XML file for Ceneo.pl. Each variation is its own offer; prices include VAT."
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:52
+msgid "Weight (kg)"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:53
+#: includes/v2/channels/specs/skroutz.php:61
+#: includes/v2/channels/specs/skroutz.php:73
+msgid "Quantity"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:54
+msgid "Buy on Ceneo (1 or 0)"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:58
+#: includes/v2/channels/specs/google.php:58
+#: includes/v2/channels/specs/heureka.php:55
+#: includes/v2/channels/specs/openai.php:61
+#: includes/v2/channels/specs/skroutz.php:52
+#: includes/v2/channels/specs/tiktok.php:56
+msgid "More images"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:61
+msgid "Manufacturer code"
+msgstr ""
+
+#: includes/v2/channels/specs/ceneo.php:64
+msgid "Made by (manufacturer)"
+msgstr ""
+
 #: includes/v2/channels/specs/custom.php:18
 msgid "Custom template"
 msgstr ""
@@ -2559,13 +2716,6 @@ msgstr ""
 msgid "AI description"
 msgstr ""
 
-#: includes/v2/channels/specs/google.php:58
-#: includes/v2/channels/specs/openai.php:61
-#: includes/v2/channels/specs/skroutz.php:52
-#: includes/v2/channels/specs/tiktok.php:56
-msgid "More images"
-msgstr ""
-
 #: includes/v2/channels/specs/google.php:60
 msgid "Available from"
 msgstr ""
@@ -2575,7 +2725,7 @@ msgstr ""
 #: includes/v2/channels/specs/openai.php:43
 #: includes/v2/channels/specs/tiktok.php:48
 #: includes/v2/channels/specs/tiktok.php:70
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:589
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:626
 msgid "Price"
 msgstr ""
 
@@ -2585,25 +2735,8 @@ msgstr ""
 msgid "Sale dates"
 msgstr ""
 
-#: includes/v2/channels/specs/google.php:65
-#: includes/v2/channels/specs/idealo.php:47
-#: includes/v2/channels/specs/openai.php:39
-#: includes/v2/channels/specs/pricerunner.php:42
-#: includes/v2/channels/specs/skroutz.php:57
-#: includes/v2/channels/specs/tiktok.php:51
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:592
-msgid "Brand"
-msgstr ""
-
 #: includes/v2/channels/specs/google.php:66
 msgid "GTIN (EAN, UPC, ISBN)"
-msgstr ""
-
-#: includes/v2/channels/specs/google.php:67
-#: includes/v2/channels/specs/openai.php:51
-#: includes/v2/channels/specs/skroutz.php:58
-#: includes/v2/channels/specs/tiktok.php:54
-msgid "Manufacturer part number (MPN)"
 msgstr ""
 
 #: includes/v2/channels/specs/google.php:68
@@ -2611,6 +2744,7 @@ msgid "Has a product code"
 msgstr ""
 
 #: includes/v2/channels/specs/google.php:69
+#: includes/v2/channels/specs/heureka.php:64
 #: includes/v2/channels/specs/openai.php:47
 #: includes/v2/channels/specs/tiktok.php:52
 msgid "Variation group ID"
@@ -2622,7 +2756,7 @@ msgstr ""
 
 #: includes/v2/channels/specs/google.php:76
 #: includes/v2/channels/specs/tiktok.php:65
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:598
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:635
 msgid "Pattern"
 msgstr ""
 
@@ -2661,6 +2795,7 @@ msgid "Authority"
 msgstr ""
 
 #: includes/v2/channels/specs/google.php:94
+#: includes/v2/channels/specs/heureka.php:68
 msgid "Name"
 msgstr ""
 
@@ -2693,32 +2828,75 @@ msgstr ""
 msgid "Custom label 4"
 msgstr ""
 
+#: includes/v2/channels/specs/heureka.php:21
+msgid "Heureka"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:38
+msgid "XML file for Heureka.cz (prices in CZK) and Heureka.sk (prices in EUR). Prices include VAT."
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:51
+msgid "Title with extra details"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:57
+#: includes/v2/channels/specs/skroutz.php:55
+msgid "VAT rate"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:58
+msgid "Used or refurbished"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:63
+#: includes/v2/channels/specs/idealo.php:49
+#: includes/v2/channels/specs/pricerunner.php:44
+msgid "Manufacturer part number"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:65
+msgid "Parameters (attributes)"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:69
+msgid "Value"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:72
+msgid "Days to dispatch"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:73
+msgid "Delivery"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:75
+msgid "Carrier code"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:76
+msgid "Price paid in advance"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:77
+msgid "Price with cash on delivery"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:80
+msgid "Manufacturer postal address"
+msgstr ""
+
+#: includes/v2/channels/specs/heureka.php:81
+msgid "Manufacturer email or website"
+msgstr ""
+
 #: includes/v2/channels/specs/idealo.php:17
 msgid "idealo"
 msgstr ""
 
-#: includes/v2/channels/specs/idealo.php:18
-#: includes/v2/channels/specs/pricerunner.php:18
-#: includes/v2/channels/specs/skroutz.php:21
-msgid "Price comparison"
-msgstr ""
-
 #: includes/v2/channels/specs/idealo.php:26
 msgid "CSV file for idealo. Prices include VAT; set at least one delivery cost column in the field mapping."
-msgstr ""
-
-#: includes/v2/channels/specs/idealo.php:38
-#: includes/v2/channels/specs/pricerunner.php:35
-#: includes/v2/channels/specs/skroutz.php:54
-#: includes/v2/channels/specs/skroutz.php:74
-msgid "Price with VAT"
-msgstr ""
-
-#: includes/v2/channels/specs/idealo.php:39
-#: includes/v2/channels/specs/pricerunner.php:41
-#: includes/v2/channels/specs/skroutz.php:56
-#: includes/v2/channels/specs/skroutz.php:71
-msgid "Delivery time"
 msgstr ""
 
 #: includes/v2/channels/specs/idealo.php:40
@@ -2747,17 +2925,6 @@ msgstr ""
 
 #: includes/v2/channels/specs/idealo.php:46
 msgid "Payment cost PayPal"
-msgstr ""
-
-#: includes/v2/channels/specs/idealo.php:48
-#: includes/v2/channels/specs/skroutz.php:59
-#: includes/v2/channels/specs/skroutz.php:77
-msgid "EAN"
-msgstr ""
-
-#: includes/v2/channels/specs/idealo.php:49
-#: includes/v2/channels/specs/pricerunner.php:44
-msgid "Manufacturer part number"
 msgstr ""
 
 #: includes/v2/channels/specs/idealo.php:52
@@ -2896,11 +3063,6 @@ msgstr ""
 msgid "Sale price with VAT"
 msgstr ""
 
-#: includes/v2/channels/specs/pricerunner.php:39
-#: includes/v2/channels/specs/skroutz.php:65
-msgid "Shipping cost"
-msgstr ""
-
 #: includes/v2/channels/specs/pricerunner.php:43
 msgid "EAN or GTIN"
 msgstr ""
@@ -2911,19 +3073,6 @@ msgstr ""
 
 #: includes/v2/channels/specs/skroutz.php:39
 msgid "XML file for Skroutz. Each color is its own product with its sizes inside; prices include VAT."
-msgstr ""
-
-#: includes/v2/channels/specs/skroutz.php:55
-msgid "VAT rate"
-msgstr ""
-
-#: includes/v2/channels/specs/skroutz.php:61
-#: includes/v2/channels/specs/skroutz.php:73
-msgid "Quantity"
-msgstr ""
-
-#: includes/v2/channels/specs/skroutz.php:62
-msgid "Sizes"
 msgstr ""
 
 #: includes/v2/channels/specs/skroutz.php:64
@@ -3102,83 +3251,89 @@ msgid "The feed file could not be written. Check the free disk space."
 msgstr ""
 
 #. translators: %s: field name, for example "Brand".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:109
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:127
 #, php-format
 msgid "%s is missing. This channel needs it."
 msgstr ""
 
 #. translators: %s: field name, for example "MPN".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:116
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:134
 #, php-format
 msgid "%s is missing. This channel needs it for this product."
 msgstr ""
 
 #. translators: %s: field name, for example "Color".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:118
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:136
 #, php-format
 msgid "%s is missing. Adding it helps the product show up in more searches."
 msgstr ""
 
 #. translators: 1: field name, 2: number of characters, 3: most characters allowed.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:129
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:147
 #, php-format
 msgid "%1$s has %2$s characters. This channel allows %3$s."
 msgstr ""
 
 #. translators: 1: field name, 2: the value, 3: list of accepted values.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:139
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:157
 #, php-format
 msgid "%1$s \"%2$s\" is not accepted. Use one of: %3$s."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:149
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:169
 msgid "The product has no price, or the price is 0. Channels do not accept free or unpriced products."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:154
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:174
 msgid "The sale price is not lower than the regular price. Lower the sale price or remove it."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:166
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:186
 msgid "The product has no main image. Add a product image."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:169
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:189
 msgid "The main image is the WooCommerce placeholder. Channels reject placeholder images: add a real product photo."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:182
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:202
 msgid "The GTIN must have 8, 12, 13 or 14 digits and nothing else (UPC, EAN, JAN, ISBN-13 or ITF-14)."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:184
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:204
 msgid "The GTIN has a wrong last digit (check digit). Copy it again from the barcode on the package."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:186
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:206
 msgid "The GTIN starts with a number reserved for in-store or coupon codes (02, 04, 2, 98 or 99). Google does not accept it: use the manufacturer's GTIN, or leave it empty."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:202
+#. translators: 1: number of digits of the product's EAN, 2: accepted numbers of digits, for example "8, 13".
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:217
+#, php-format
+msgid "The EAN has %1$s digits. This channel accepts only EAN codes with %2$s digits."
+msgstr ""
+
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:236
 msgid "The product has no GTIN, and no brand with an MPN. Add the GTIN from the barcode; for handmade or own-brand products the feed says it has none."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:204
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:238
 msgid "The product has a GTIN, but the feed says it has no identifiers. Remove the \"no identifiers\" setting for this product."
 msgstr ""
 
 #. translators: %s: the promotional words found, for example "sale, free shipping".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:222
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:256
 #, php-format
 msgid "The title has promotional words (%s). Channels ask for the product name and its details only: no sale words, prices or shipping offers."
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:226
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:260
 msgid "The title is written in capital letters only. Channels ask for normal capitalization."
 msgstr ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:339
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:373
 #, php-format
 msgid "%s product has no price or a price of 0"
 msgid_plural "%s products have no price or a price of 0"
@@ -3186,7 +3341,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:342
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:376
 #, php-format
 msgid "%s product has a sale price that is not lower than the price"
 msgid_plural "%s products have a sale price that is not lower than the price"
@@ -3194,7 +3349,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:345
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:379
 #, php-format
 msgid "%s product has no main image"
 msgid_plural "%s products have no main image"
@@ -3202,7 +3357,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:348
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:382
 #, php-format
 msgid "%s product shows the placeholder image"
 msgid_plural "%s products show the placeholder image"
@@ -3210,7 +3365,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:351
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:385
 #, php-format
 msgid "%s product has a GTIN in the wrong format"
 msgid_plural "%s products have a GTIN in the wrong format"
@@ -3218,7 +3373,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:354
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:388
 #, php-format
 msgid "%s product has a GTIN with a wrong check digit"
 msgid_plural "%s products have a GTIN with a wrong check digit"
@@ -3226,7 +3381,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:357
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:391
 #, php-format
 msgid "%s product has a GTIN Google does not accept"
 msgid_plural "%s products have a GTIN Google does not accept"
@@ -3234,7 +3389,15 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:360
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:394
+#, php-format
+msgid "%s product has an EAN with a length this channel does not accept"
+msgid_plural "%s products have an EAN with a length this channel does not accept"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of products.
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:397
 #, php-format
 msgid "%s product has no GTIN and no brand with MPN"
 msgid_plural "%s products have no GTIN and no brand with MPN"
@@ -3242,7 +3405,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:363
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:400
 #, php-format
 msgid "%s product has a GTIN but is marked as having none"
 msgid_plural "%s products have a GTIN but are marked as having none"
@@ -3250,7 +3413,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:366
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:403
 #, php-format
 msgid "%s title has promotional words"
 msgid_plural "%s titles have promotional words"
@@ -3258,7 +3421,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:369
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:406
 #, php-format
 msgid "%s title is in capital letters only"
 msgid_plural "%s titles are in capital letters only"
@@ -3266,7 +3429,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Brand".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:375
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:412
 #, php-format
 msgid "%1$s product has no %2$s"
 msgid_plural "%1$s products have no %2$s"
@@ -3274,7 +3437,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Title".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:379
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:416
 #, php-format
 msgid "%1$s product has a %2$s that is too long"
 msgid_plural "%1$s products have a %2$s that is too long"
@@ -3282,7 +3445,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Availability".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:383
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:420
 #, php-format
 msgid "%1$s product has a %2$s value the channel does not accept"
 msgid_plural "%1$s products have a %2$s value the channel does not accept"
@@ -3290,33 +3453,33 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: issue code.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:386
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:423
 #, php-format
 msgid "%1$s product: %2$s"
 msgid_plural "%1$s products: %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:586
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:623
 msgid "Product link"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:591
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:628
 msgid "Availability"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:593
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:630
 msgid "GTIN"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:603
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:640
 msgid "Product type"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:604
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:641
 msgid "Identifier exists"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:605
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:642
 msgid "Variant group"
 msgstr ""

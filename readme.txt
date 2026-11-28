@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, ae
 Tags: woocommerce, product xml feeds, xml, export
 Requires at least: 5.3
 Tested up to: 7.1
-Stable tag: 4.0.1
+Stable tag: 4.1.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,6 +23,7 @@ Pick where you sell, and the plugin builds a feed in that channel's format from 
 * Meta (Facebook and Instagram catalog)
 * ChatGPT shopping (OpenAI product feed, US only, application required by OpenAI)
 * idealo, PriceRunner and Skroutz
+* BestPrice (Greece), Heureka (Czech Republic and Slovakia) and Ceneo (Poland)
 * Any other marketplace: your own XML or text template with the plugin's shortcodes
 
 = What you get for free =
@@ -43,6 +44,10 @@ Pick where you sell, and the plugin builds a feed in that channel's format from 
 Our **[Pro version](https://wpfactory.com/item/product-xml-feeds-woocommerce/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Pro version")** adds:
 
 * Hourly and every-15-minutes updates, and an update soon after a product changes
+* Email alerts when a feed fails, leaves out products for errors, or stops updating
+* Feeds in other currencies, with exchange rates from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate
+* Polylang: one feed per language
+* Upload each new feed file to your own server by FTP, FTPS or SFTP
 * Rules: if a field is empty use another, change values, price and date math
 * The full list of products with problems, and leave them out of the feed until they are fixed
 * EU pack: lowest price of the last 30 days for sale prices, unit prices, energy labels
@@ -165,6 +170,8 @@ This connection is made only when the `convert_currency_from` and `convert_curre
 
 [ECB privacy policy](https://www.ecb.europa.eu/services/data-protection/privacy-statements/html/ecb.privacy_statement_website.en.html).
 
+Pro only: when a site administrator turns on "Upload the file to your server" for a feed, each new feed file is sent to the FTP, FTPS or SFTP server the administrator entered. Nothing is sent before that.
+
 == Installation ==
 
 **Follow these simplified steps to get your plugin up and running:**
@@ -199,7 +206,13 @@ Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds m
 
 == Changelog ==
 
-= 4.0.1 - 26/11/2026 =
+= 4.1.0 - 29/11/2026 =
+* New - Ready feeds for BestPrice (Greece), Heureka (Czech Republic and Slovakia) and Ceneo (Poland).
+* New - Pro: email alerts when a feed fails, leaves out products for errors, or stops updating (off until you turn it on).
+* New - Pro: feeds in other currencies, with rates from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate; no rate stops the update and keeps the last good file.
+* New - Pro: Polylang language feeds.
+* New - Pro: upload each new feed file to your own server by FTP, FTPS or SFTP, with a connection test; the password is stored encrypted and the SFTP server key is checked.
+* Tweak - Prices use the currency's decimals in feeds (for example 3207 JPY).
 * Tweak - New name on WordPress.org: Product XML Feeds for WooCommerce: Google Shopping, Meta, idealo & Skroutz with AI. The Plugins screen shows the short name Product XML Feeds for WooCommerce.
 * Fix - A changed source for a field with capital letters in its name (for example idealo and PriceRunner fields) is now used in the feed and shown on the Fields tab.
 * Tweak - Language and currency on the new feed screen no longer cut off their text.
