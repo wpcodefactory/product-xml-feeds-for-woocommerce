@@ -2,8 +2,8 @@
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, aegkr
 Tags: woocommerce, product xml feeds, xml, export
 Requires at least: 5.3
-Tested up to: 7.1
-Stable tag: 4.1.0
+Tested up to: 7.2
+Stable tag: 4.1.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,10 @@ Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds m
 5. All feeds with their status and link, including feeds made with earlier versions.
 
 == Changelog ==
+
+= 4.1.1 - 21/12/2026 =
+* Tweak - Admin - Free: Pro options (faster updates, update on product change, leave out products with errors, feed currency, Polylang language, upload to your server, email alerts, product check) show as disabled fields with a "You will need Pro" note.
+* Tested up to: 7.2.
 
 = 4.1.0 - 29/11/2026 =
 * New - Ready feeds for BestPrice (Greece), Heureka (Czech Republic and Slovakia) and Ceneo (Poland).

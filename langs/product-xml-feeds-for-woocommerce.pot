@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product XML Feeds for WooCommerce 4.1.0\n"
+"Project-Id-Version: Product XML Feeds for WooCommerce 4.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-xml-feeds-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T21:38:35+00:00\n"
+"POT-Creation-Date: 2026-12-21T20:21:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-xml-feeds-for-woocommerce\n"
@@ -812,7 +812,7 @@ msgid "AI review"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:58
-#: includes/v2/admin/views/pro.php:14
+#: includes/v2/admin/views/pro.php:15
 msgid "Pro features"
 msgstr ""
 
@@ -831,7 +831,7 @@ msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:78
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:172
-#: includes/v2/admin/views/settings.php:46
+#: includes/v2/admin/views/settings.php:63
 msgid "Classic feeds"
 msgstr ""
 
@@ -866,16 +866,27 @@ msgid "On"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:168
+#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:235
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:292
 msgid "Off"
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:225
+#. translators: %s: Pro plugin name, linked.
+#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:219
+#, php-format
+msgid "You will need %s."
+msgstr ""
+
+#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:220
+msgid "Product XML Feeds for WooCommerce Pro"
+msgstr ""
+
+#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:283
 msgid "Copy"
 msgstr ""
 
 #. translators: %s: time.
-#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:244
+#: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:302
 #, php-format
 msgid "today %s"
 msgstr ""
@@ -1177,7 +1188,7 @@ msgstr ""
 
 #. translators: 1: matched, 2: total.
 #: includes/v2/admin/views/categories.php:50
-#: includes/v2/admin/views/edit.php:362
+#: includes/v2/admin/views/edit.php:396
 msgid "Save"
 msgstr ""
 
@@ -1656,80 +1667,141 @@ msgid "Only when I press Update now"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:322
+#: includes/v2/admin/views/edit.php:334
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:79
 msgid "Twice a day"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:322
+#: includes/v2/admin/views/edit.php:334
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:80
 msgid "Every hour"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:322
+#: includes/v2/admin/views/edit.php:334
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:81
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:126
 msgid "Every 15 minutes"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:329
-msgid "Update the feed"
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:329
+#: includes/v2/admin/views/edit.php:330
 msgid "Runs in the background in small batches."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:331
-#: includes/v2/admin/views/pro.php:20
-msgid "Update when a product changes"
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:331
-msgid "At most every 10 minutes."
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:332
-#: includes/v2/admin/views/pro.php:21
-msgid "Leave out products with errors"
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:332
-msgid "Keeps the channel from rejecting the whole feed."
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:334
-msgid "Use approved AI titles"
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:334
-msgid "Only titles you approved on AI review. Your product pages do not change."
-msgstr ""
-
-#: includes/v2/admin/views/edit.php:335
-msgid "Use approved AI descriptions"
+#: includes/v2/admin/views/edit.php:333
+msgid "Pro"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:338
+msgid "Updates twice a day, every hour or every 15 minutes get prices and stock to the channel faster."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:340
+msgid "Update the feed"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:342
+#: includes/v2/admin/views/edit.php:345
+#: includes/v2/admin/views/pro.php:21
+msgid "Update when a product changes"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:342
+msgid "At most every 10 minutes."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:343
+#: includes/v2/admin/views/edit.php:346
+#: includes/v2/admin/views/pro.php:22
+msgid "Leave out products with errors"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:343
+#: includes/v2/admin/views/edit.php:346
+msgid "Keeps the channel from rejecting the whole feed."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:345
+#: includes/v2/admin/views/pro.php:21
+msgid "A sale or a sold-out product shows in the feed within minutes."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:348
+msgid "Use approved AI titles"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:348
+msgid "Only titles you approved on AI review. Your product pages do not change."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:349
+msgid "Use approved AI descriptions"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:352
 msgid "File name"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:344
+#: includes/v2/admin/views/edit.php:358
 msgid "File type"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:346
+#: includes/v2/admin/views/edit.php:360
 msgid "Compress the file (gzip)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:346
+#: includes/v2/admin/views/edit.php:360
 msgid "Only when the channel asks for it."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:358
+#: includes/v2/admin/views/edit.php:365
+#: includes/v2/admin/views/edit.php:367
+msgid "Feed language"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:366
+msgid "Polylang: only products in this language go into the feed, with their translated titles, descriptions and links."
+msgstr ""
+
+#. translators: %s: locale.
+#: includes/v2/admin/views/edit.php:367
+#: includes/v2/admin/views/new.php:96
+#, php-format
+msgid "Site language (%s)"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:371
+#: includes/v2/admin/views/edit.php:373
+msgid "Feed currency"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:372
+msgid "Send prices in another currency, with the exchange rate from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate you type."
+msgstr ""
+
+#. translators: %s: currency code.
+#: includes/v2/admin/views/edit.php:373
+#: includes/v2/admin/views/new.php:103
+#, php-format
+msgid "%s (shop currency)"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:376
+#: includes/v2/admin/views/edit.php:378
+#: includes/v2/admin/views/pro.php:27
+msgid "Upload the file to your server"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:377
+msgid "After each update a copy of the file goes to your own server by FTP, FTPS or SFTP. The feed link keeps working as it is."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:392
 msgid "Faster updates and more: Pro features"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:362
+#: includes/v2/admin/views/edit.php:396
 msgid "Delete feed"
 msgstr ""
 
@@ -1875,21 +1947,9 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#. translators: %s: locale.
-#: includes/v2/admin/views/new.php:96
-#, php-format
-msgid "Site language (%s)"
-msgstr ""
-
 #: includes/v2/admin/views/new.php:101
 #: includes/v2/channels/specs/pricerunner.php:38
 msgid "Currency"
-msgstr ""
-
-#. translators: %s: currency code.
-#: includes/v2/admin/views/new.php:103
-#, php-format
-msgid "%s (shop currency)"
 msgstr ""
 
 #: includes/v2/admin/views/new.php:107
@@ -1900,43 +1960,84 @@ msgstr ""
 msgid "Create feed"
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:15
+#: includes/v2/admin/views/pro.php:16
 msgid "More from your feeds with Pro"
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:16
+#: includes/v2/admin/views/pro.php:17
 msgid "Every channel, feed and field is free. Pro adds speed and control for busy stores."
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:19
+#: includes/v2/admin/views/pro.php:20
 msgid "Updates every hour or every 15 minutes"
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:19
+#: includes/v2/admin/views/pro.php:20
 msgid "Prices and stock reach the channel faster."
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:20
-msgid "A sale or a sold-out product shows in the feed within minutes."
-msgstr ""
-
-#: includes/v2/admin/views/pro.php:21
+#: includes/v2/admin/views/pro.php:22
 msgid "The channel never rejects the whole feed for one bad product."
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:22
+#: includes/v2/admin/views/pro.php:23
 msgid "List of products with problems"
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:22
+#: includes/v2/admin/views/pro.php:23
 msgid "See every product and the exact fix, not only the counts."
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:31
+#: includes/v2/admin/views/pro.php:24
+#: includes/v2/admin/views/settings.php:46
+msgid "Email alerts"
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:24
+msgid "An email when a feed fails, leaves out products for errors, or stops updating."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:25
+msgid "Feeds in other currencies"
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:25
+msgid "Exchange rates from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:26
+msgid "Polylang: one feed per language"
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:26
+msgid "Translated titles, descriptions and links in each language feed."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:27
+msgid "A copy of each new file goes to your own server by FTP, FTPS or SFTP."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:28
+msgid "Rules"
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:28
+msgid "If a field is empty use another, change values, price and date math."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:29
+msgid "EU pack"
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:29
+msgid "Lowest price of the last 30 days for sale prices, unit prices, energy labels."
+msgstr ""
+
+#: includes/v2/admin/views/pro.php:38
 msgid "Everything you set up now keeps working with or without Pro."
 msgstr ""
 
-#: includes/v2/admin/views/pro.php:31
+#: includes/v2/admin/views/pro.php:38
 msgid "See Pro features"
 msgstr ""
 
@@ -2005,6 +2106,7 @@ msgid "Choose a source"
 msgstr ""
 
 #: includes/v2/admin/views/products.php:154
+#: includes/v2/admin/views/products.php:168
 msgid "Products with problems"
 msgstr ""
 
@@ -2028,8 +2130,8 @@ msgstr ""
 msgid "Edit product"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:167
-msgid "See every product and its exact fix: Pro features"
+#: includes/v2/admin/views/products.php:170
+msgid "See every product with a problem and the exact fix, with a link to edit it, not only the counts."
 msgstr ""
 
 #: includes/v2/admin/views/settings.php:20
@@ -2076,31 +2178,49 @@ msgstr ""
 msgid "Not writable"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:45
+#: includes/v2/admin/views/settings.php:49
+#: includes/v2/admin/views/settings.php:51
+msgid "Email me when a feed has a problem"
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:50
+msgid "When an update fails, when more products are left out because of errors, or when a feed has not been updated for more than twice its schedule. At most one email per feed and problem a day."
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:54
+#: includes/v2/admin/views/settings.php:56
+msgid "Send the emails to"
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:55
+msgid "One or more email addresses, separated by commas. Empty means the site admin email."
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:62
 msgid "Other screens"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:46
+#: includes/v2/admin/views/settings.php:63
 msgid "Feeds made with your own XML template before 4.0. They keep working as they are."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:46
+#: includes/v2/admin/views/settings.php:63
 msgid "Open classic feeds"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:49
+#: includes/v2/admin/views/settings.php:66
 msgid "Careful here"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:50
+#: includes/v2/admin/views/settings.php:67
 msgid "Remove feeds and files when the plugin is deleted"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:50
+#: includes/v2/admin/views/settings.php:67
 msgid "Feed settings and files in product-feeds are deleted. Classic feeds are not touched."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:52
+#: includes/v2/admin/views/settings.php:69
 msgid "Save changes"
 msgstr ""
 
