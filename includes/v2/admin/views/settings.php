@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin view: settings for all feeds.
  *
- * @version 4.0.0
+ * @version 4.1.1
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -41,6 +41,23 @@ Alg_WC_PXF_Admin_UI::page_head(
 	 */
 	do_action( 'alg_wc_pxf_settings_rows', $s );
 	?>
+	<?php if ( Alg_WC_PXF_Admin_UI::show_pro_previews() ) : // Pro preview: disabled controls with no name, nothing is saved. ?>
+	<section class="card">
+		<h2 class="section-label"><?php esc_html_e( 'Email alerts', 'product-xml-feeds-for-woocommerce' ); ?></h2>
+		<?php
+		Alg_WC_PXF_Admin_UI::pro_setting(
+			__( 'Email me when a feed has a problem', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'When an update fails, when more products are left out because of errors, or when a feed has not been updated for more than twice its schedule. At most one email per feed and problem a day.', 'product-xml-feeds-for-woocommerce' ),
+			Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Email me when a feed has a problem', 'product-xml-feeds-for-woocommerce' ) )
+		);
+		Alg_WC_PXF_Admin_UI::pro_setting(
+			__( 'Send the emails to', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'One or more email addresses, separated by commas. Empty means the site admin email.', 'product-xml-feeds-for-woocommerce' ),
+			'<input class="input" type="text" disabled aria-label="' . esc_attr__( 'Send the emails to', 'product-xml-feeds-for-woocommerce' ) . '" placeholder="' . esc_attr( (string) get_option( 'admin_email' ) ) . '">'
+		);
+		?>
+	</section>
+	<?php endif; ?>
 	<section class="card">
 		<h2 class="section-label"><?php esc_html_e( 'Other screens', 'product-xml-feeds-for-woocommerce' ); ?></h2>
 		<div class="row"><div><p class="row-title"><?php esc_html_e( 'Classic feeds', 'product-xml-feeds-for-woocommerce' ); ?></p><div class="row-meta"><?php esc_html_e( 'Feeds made with your own XML template before 4.0. They keep working as they are.', 'product-xml-feeds-for-woocommerce' ); ?></div></div><a class="btn btn-secondary btn-sm" href="<?php echo esc_url( Alg_WC_PXF_Admin::classic_url() ); ?>"><?php esc_html_e( 'Open classic feeds', 'product-xml-feeds-for-woocommerce' ); ?></a></div>

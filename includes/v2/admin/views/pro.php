@@ -1,8 +1,9 @@
 <?php
 /**
- * Product XML Feeds for WooCommerce - v2 admin view: Pro features (free only; no locked controls elsewhere).
+ * Product XML Feeds for WooCommerce - v2 admin view: Pro features (free only; Pro options also show as disabled
+ * previews where they live).
  *
- * @version 4.0.0
+ * @version 4.1.1
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -20,6 +21,12 @@ $items = array(
 	array( __( 'Update when a product changes', 'product-xml-feeds-for-woocommerce' ), __( 'A sale or a sold-out product shows in the feed within minutes.', 'product-xml-feeds-for-woocommerce' ) ),
 	array( __( 'Leave out products with errors', 'product-xml-feeds-for-woocommerce' ), __( 'The channel never rejects the whole feed for one bad product.', 'product-xml-feeds-for-woocommerce' ) ),
 	array( __( 'List of products with problems', 'product-xml-feeds-for-woocommerce' ), __( 'See every product and the exact fix, not only the counts.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'Email alerts', 'product-xml-feeds-for-woocommerce' ), __( 'An email when a feed fails, leaves out products for errors, or stops updating.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'Feeds in other currencies', 'product-xml-feeds-for-woocommerce' ), __( 'Exchange rates from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'Polylang: one feed per language', 'product-xml-feeds-for-woocommerce' ), __( 'Translated titles, descriptions and links in each language feed.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'Upload the file to your server', 'product-xml-feeds-for-woocommerce' ), __( 'A copy of each new file goes to your own server by FTP, FTPS or SFTP.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'Rules', 'product-xml-feeds-for-woocommerce' ), __( 'If a field is empty use another, change values, price and date math.', 'product-xml-feeds-for-woocommerce' ) ),
+	array( __( 'EU pack', 'product-xml-feeds-for-woocommerce' ), __( 'Lowest price of the last 30 days for sale prices, unit prices, energy labels.', 'product-xml-feeds-for-woocommerce' ) ),
 );
 ?>
 <section class="card">

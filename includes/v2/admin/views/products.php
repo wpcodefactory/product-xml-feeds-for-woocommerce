@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin view: product check (validator results).
  *
- * @version 4.0.0
+ * @version 4.1.1
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -163,7 +163,12 @@ if ( Alg_WC_PXF::is_pro() ) :
 		<?php endforeach; ?>
 		</tbody></table></div>
 	</section>
-<?php else : ?>
-	<p class="hint"><a href="<?php echo esc_url( Alg_WC_PXF_Admin::url( 'pro' ) ); ?>"><?php esc_html_e( 'See every product and its exact fix: Pro features', 'product-xml-feeds-for-woocommerce' ); ?></a></p>
+<?php else : // Pro preview: the list itself comes from Pro only. ?>
+	<section class="card pro-preview">
+		<div class="card-head"><h2 class="card-title"><?php esc_html_e( 'Products with problems', 'product-xml-feeds-for-woocommerce' ); ?></h2></div>
+		<div class="card-body">
+			<p class="hint"><?php esc_html_e( 'See every product with a problem and the exact fix, with a link to edit it, not only the counts.', 'product-xml-feeds-for-woocommerce' ); ?> <?php echo wp_kses_post( Alg_WC_PXF_Admin_UI::pro_note() ); ?></p>
+		</div>
+	</section>
 	<?php
 endif;

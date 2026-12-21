@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin view: edit one feed (Fields, Products and filters, Schedule and file).
  *
- * @version 4.0.0
+ * @version 4.1.1
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -326,10 +326,24 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 	foreach ( $schedules as $k => $l ) {
 		$ctl .= '<option value="' . esc_attr( $k ) . '"' . selected( $cur, $k, false ) . '>' . esc_html( $l ) . '</option>';
 	}
-	Alg_WC_PXF_Admin_UI::setting( __( 'Update the feed', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Runs in the background in small batches.', 'product-xml-feeds-for-woocommerce' ), $ctl . '</select>', 'pxf-sch' );
+	$pro_previews = Alg_WC_PXF_Admin_UI::show_pro_previews();
+	$sch_help     = esc_html__( 'Runs in the background in small batches.', 'product-xml-feeds-for-woocommerce' );
+	if ( $pro_previews ) {
+		// Pro preview: the faster schedules are listed but can not be picked.
+		$ctl .= '<optgroup label="' . esc_attr__( 'Pro', 'product-xml-feeds-for-woocommerce' ) . '">';
+		foreach ( array( __( 'Twice a day', 'product-xml-feeds-for-woocommerce' ), __( 'Every hour', 'product-xml-feeds-for-woocommerce' ), __( 'Every 15 minutes', 'product-xml-feeds-for-woocommerce' ) ) as $l ) {
+			$ctl .= '<option disabled>' . esc_html( $l ) . '</option>';
+		}
+		$ctl      .= '</optgroup>';
+		$sch_help .= ' ' . esc_html__( 'Updates twice a day, every hour or every 15 minutes get prices and stock to the channel faster.', 'product-xml-feeds-for-woocommerce' ) . ' ' . Alg_WC_PXF_Admin_UI::pro_note();
+	}
+	Alg_WC_PXF_Admin_UI::setting( __( 'Update the feed', 'product-xml-feeds-for-woocommerce' ), $sch_help, $ctl . '</select>', 'pxf-sch' );
 	if ( $is_pro ) {
 		Alg_WC_PXF_Admin_UI::setting( __( 'Update when a product changes', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'At most every 10 minutes.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'config[rebuild_on_change]', ! empty( $config['rebuild_on_change'] ), __( 'Update when a product changes', 'product-xml-feeds-for-woocommerce' ) ) );
 		Alg_WC_PXF_Admin_UI::setting( __( 'Leave out products with errors', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Keeps the channel from rejecting the whole feed.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'config[leave_out_errors]', ! empty( $config['leave_out_errors'] ), __( 'Leave out products with errors', 'product-xml-feeds-for-woocommerce' ) ) );
+	} elseif ( $pro_previews ) {
+		Alg_WC_PXF_Admin_UI::pro_setting( __( 'Update when a product changes', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'A sale or a sold-out product shows in the feed within minutes.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Update when a product changes', 'product-xml-feeds-for-woocommerce' ) ) );
+		Alg_WC_PXF_Admin_UI::pro_setting( __( 'Leave out products with errors', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Keeps the channel from rejecting the whole feed.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Leave out products with errors', 'product-xml-feeds-for-woocommerce' ) ) );
 	}
 	Alg_WC_PXF_Admin_UI::setting( __( 'Use approved AI titles', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Only titles you approved on AI review. Your product pages do not change.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'config[use_ai_titles]', ! empty( $config['use_ai_titles'] ), __( 'Use approved AI titles', 'product-xml-feeds-for-woocommerce' ) ) );
 	Alg_WC_PXF_Admin_UI::setting( __( 'Use approved AI descriptions', 'product-xml-feeds-for-woocommerce' ), '', Alg_WC_PXF_Admin_UI::toggle( 'config[use_ai_descriptions]', ! empty( $config['use_ai_descriptions'] ), __( 'Use approved AI descriptions', 'product-xml-feeds-for-woocommerce' ) ) );
@@ -344,6 +358,26 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 		Alg_WC_PXF_Admin_UI::setting( __( 'File type', 'product-xml-feeds-for-woocommerce' ), '', $ctl . '</select>', 'pxf-format' );
 	}
 	Alg_WC_PXF_Admin_UI::setting( __( 'Compress the file (gzip)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Only when the channel asks for it.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'config[gzip]', ! empty( $config['gzip'] ), __( 'Compress the file (gzip)', 'product-xml-feeds-for-woocommerce' ) ) );
+	if ( $pro_previews ) {
+		// Pro previews: disabled controls with no name, nothing is saved. Pro prints the real rows on the action below.
+		if ( function_exists( 'pll_languages_list' ) ) {
+			Alg_WC_PXF_Admin_UI::pro_setting(
+				__( 'Feed language', 'product-xml-feeds-for-woocommerce' ),
+				esc_html__( 'Polylang: only products in this language go into the feed, with their translated titles, descriptions and links.', 'product-xml-feeds-for-woocommerce' ),
+				'<select class="select" disabled aria-label="' . esc_attr__( 'Feed language', 'product-xml-feeds-for-woocommerce' ) . '"><option>' . esc_html( sprintf( /* translators: %s: locale. */ __( 'Site language (%s)', 'product-xml-feeds-for-woocommerce' ), get_locale() ) ) . '</option></select>'
+			);
+		}
+		Alg_WC_PXF_Admin_UI::pro_setting(
+			__( 'Feed currency', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'Send prices in another currency, with the exchange rate from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate you type.', 'product-xml-feeds-for-woocommerce' ),
+			'<select class="select" disabled aria-label="' . esc_attr__( 'Feed currency', 'product-xml-feeds-for-woocommerce' ) . '"><option>' . esc_html( sprintf( /* translators: %s: currency code. */ __( '%s (shop currency)', 'product-xml-feeds-for-woocommerce' ), get_woocommerce_currency() ) ) . '</option></select>'
+		);
+		Alg_WC_PXF_Admin_UI::pro_setting(
+			__( 'Upload the file to your server', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'After each update a copy of the file goes to your own server by FTP, FTPS or SFTP. The feed link keeps working as it is.', 'product-xml-feeds-for-woocommerce' ),
+			Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Upload the file to your server', 'product-xml-feeds-for-woocommerce' ) )
+		);
+	}
 	/**
 	 * More rows for this feed's "Schedule and file" tab (Pro modules). Fields named config[...] are saved with the feed
 	 * (sanitize them on `alg_wc_pxf_sanitize_config` and `alg_wc_pxf_admin_sanitize_config`).

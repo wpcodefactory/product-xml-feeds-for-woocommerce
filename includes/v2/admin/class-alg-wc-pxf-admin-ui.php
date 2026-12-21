@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin UI helper (wrapper, top bar, page head, cards, chips, toggles, banners).
  *
- * @version 4.0.0
+ * @version 4.1.1
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -190,6 +190,64 @@ class Alg_WC_PXF_Admin_UI {
 		if ( '' !== $help ) {
 			echo '<div class="row-meta">' . wp_kses_post( $help ) . '</div>';
 		}
+		echo '</div><div class="ctl">' . $control . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- control built from escaped parts.
+	}
+
+	/**
+	 * show_pro_previews: Pro options are shown as disabled previews only when Pro is not active.
+	 *
+	 * @version 4.1.1
+	 * @since   4.1.1
+	 *
+	 * @return  bool
+	 */
+	static function show_pro_previews() {
+		return ! Alg_WC_PXF::is_pro();
+	}
+
+	/**
+	 * pro_note: "You will need Pro" line with a link to the Pro plugin page.
+	 *
+	 * @version 4.1.1
+	 * @since   4.1.1
+	 *
+	 * @return  string
+	 */
+	static function pro_note() {
+		return '<span class="pro-note">' . sprintf(
+			/* translators: %s: Pro plugin name, linked. */
+			esc_html__( 'You will need %s.', 'product-xml-feeds-for-woocommerce' ),
+			'<a href="' . esc_url( Alg_WC_PXF_Admin::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product XML Feeds for WooCommerce Pro', 'product-xml-feeds-for-woocommerce' ) . '</a>'
+		) . '</span>';
+	}
+
+	/**
+	 * pro_toggle: a disabled switch with no name, so nothing is saved (Pro preview).
+	 *
+	 * @version 4.1.1
+	 * @since   4.1.1
+	 *
+	 * @param   string $label Accessible label.
+	 * @return  string
+	 */
+	static function pro_toggle( $label ) {
+		return '<label class="toggle"><input type="checkbox" role="switch" disabled aria-label="' . esc_attr( $label ) . '">' .
+			'<span class="state" aria-hidden="true">' . esc_html__( 'Off', 'product-xml-feeds-for-woocommerce' ) . '</span></label>';
+	}
+
+	/**
+	 * pro_setting: a setting row for a Pro option, shown faded with its control disabled and the Pro note.
+	 *
+	 * @version 4.1.1
+	 * @since   4.1.1
+	 *
+	 * @param   string $title   Title.
+	 * @param   string $help    Help line (escaped by the caller).
+	 * @param   string $control Disabled control HTML with no name attribute (escaped by the caller).
+	 */
+	static function pro_setting( $title, $help, $control ) {
+		echo '<div class="setting pro-preview"><div><p class="row-title">' . esc_html( $title ) . '</p>';
+		echo '<div class="row-meta">' . wp_kses_post( ( '' !== $help ? $help . ' ' : '' ) . self::pro_note() ) . '</div>';
 		echo '</div><div class="ctl">' . $control . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- control built from escaped parts.
 	}
 

@@ -238,6 +238,10 @@
 .pxf-app .pro-list{list-style:none;margin:0;padding:0}
 .pxf-app .pro-list li{padding:var(--s3) var(--s5);border-bottom:1px solid var(--line);margin:0}
 .pxf-app .pro-list li:last-child{border-bottom:0}
+/* Pro previews in free (4.1.1): disabled controls with no name, faded, plus a "You will need Pro" note */
+.pxf-app .pro-preview .ctl{opacity:.55}
+.pxf-app .pro-preview .ctl,.pxf-app .pro-preview .ctl *,.pxf-app .pro-preview .toggle input[type=checkbox],.pxf-app select option[disabled]{cursor:not-allowed}
+.pxf-app .pro-note{display:block;margin-top:4px}
 
 /* Save bar */
 .pxf-app .savebar{position:sticky;bottom:0;margin-top:var(--s5);display:flex;justify-content:flex-end;align-items:center;gap:var(--s3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s3) var(--s5);flex-wrap:wrap;z-index:5}
