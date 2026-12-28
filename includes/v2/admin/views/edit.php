@@ -1,8 +1,8 @@
 <?php
 /**
- * Product XML Feeds for WooCommerce - v2 admin view: edit one feed (Fields, Products and filters, Schedule and file).
+ * Product XML Feeds for WooCommerce - v2 admin view: edit one feed (Fields, Products and filters, Schedule and file, Rules and EU).
  *
- * @version 4.1.1
+ * @version 4.1.2
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -24,6 +24,7 @@ $tabs     = array(
 	'fields'   => $raw ? __( 'Template', 'product-xml-feeds-for-woocommerce' ) : __( 'Fields', 'product-xml-feeds-for-woocommerce' ),
 	'filters'  => __( 'Products and filters', 'product-xml-feeds-for-woocommerce' ),
 	'schedule' => __( 'Schedule and file', 'product-xml-feeds-for-woocommerce' ),
+	'rules'    => __( 'Rules and EU', 'product-xml-feeds-for-woocommerce' ),
 );
 $tab      = isset( $tabs[ $tab ] ) ? $tab : 'fields';
 $state    = isset( $feed['state'] ) ? (array) $feed['state'] : array();
@@ -112,10 +113,12 @@ if ( $raw ) :
 			<?php
 			foreach ( $parts as $part => $p ) :
 				$tid = 'pxf-tpl-' . $part;
+				// A feed without its own text uses the built-in template: show it, or the first Save would empty the file.
+				$txt = isset( $tpl[ $part ] ) ? (string) $tpl[ $part ] : Alg_WC_PXF_Mapper::custom_template( $part, array() );
 				?>
 				<div class="field">
 					<label class="label" for="<?php echo esc_attr( $tid ); ?>"><?php echo esc_html( $p[0] ); ?></label>
-					<textarea id="<?php echo esc_attr( $tid ); ?>" class="input" style="height:auto;line-height:1.5;padding:10px 12px;font:13px/1.5 var(--mono)" rows="<?php echo esc_attr( $p[2] ); ?>" spellcheck="false" name="config[custom_template][<?php echo esc_attr( $part ); ?>]"><?php echo esc_textarea( isset( $tpl[ $part ] ) ? (string) $tpl[ $part ] : '' ); ?></textarea>
+					<textarea id="<?php echo esc_attr( $tid ); ?>" class="input" style="height:auto;line-height:1.5;padding:10px 12px;font:13px/1.5 var(--mono)" rows="<?php echo esc_attr( $p[2] ); ?>" spellcheck="false" name="config[custom_template][<?php echo esc_attr( $part ); ?>]"><?php echo "\n" . esc_textarea( $txt ); // Browsers drop the first line break of a textarea. ?></textarea>
 					<p class="hint"><?php echo esc_html( $p[1] ); ?></p>
 				</div>
 			<?php endforeach; ?>
@@ -310,6 +313,15 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 		$ctl .= '<option value="' . esc_attr( $k ) . '"' . selected( $vm, $k, false ) . '>' . esc_html( $l ) . '</option>';
 	}
 	Alg_WC_PXF_Admin_UI::setting( __( 'Variations', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Google wants every variation with its own color and size.', 'product-xml-feeds-for-woocommerce' ), $ctl . '</select>', 'pxf-var' );
+	$corrected = isset( $config['corrected'] ) ? $config['corrected'] : '';
+	if ( 'new' !== $corrected ) {
+		// Made before 4.1.2: the file stays as it was until the merchant turns this on.
+		Alg_WC_PXF_Admin_UI::setting(
+			__( 'Use the corrected filter and brand', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'This feed was made before two corrections and still works as it did. Turn this on to use them: products you left out also stay out of a feed with only products on sale, and brands you approved on AI review are sent.', 'product-xml-feeds-for-woocommerce' ),
+			Alg_WC_PXF_Admin_UI::toggle( 'config[corrected]', ! empty( $corrected ), __( 'Use the corrected filter and brand', 'product-xml-feeds-for-woocommerce' ) )
+		);
+	}
 	?>
 </section>
 </div>
@@ -391,6 +403,41 @@ $pct = $req_total ? round( 100 * $req_filled / $req_total ) : 100;
 <?php if ( ! $is_pro ) : ?>
 	<p class="hint" style="margin-top:12px"><a href="<?php echo esc_url( Alg_WC_PXF_Admin::url( 'pro' ) ); ?>"><?php esc_html_e( 'Faster updates and more: Pro features', 'product-xml-feeds-for-woocommerce' ); ?></a></p>
 <?php endif; ?>
+</div>
+
+<div data-pxf-pane="rules"<?php echo 'rules' === $tab ? '' : ' hidden'; ?>>
+<div class="stack">
+<?php if ( $pro_previews ) : // Pro previews: disabled controls with no name, nothing is saved. ?>
+	<section class="card">
+		<h2 class="section-label"><?php esc_html_e( 'Rules', 'product-xml-feeds-for-woocommerce' ); ?></h2>
+		<?php
+		Alg_WC_PXF_Admin_UI::pro_setting(
+			__( 'Change values with rules', 'product-xml-feeds-for-woocommerce' ),
+			esc_html__( 'If a field is empty use another, change words or prices, or leave products out of this feed. Your products do not change.', 'product-xml-feeds-for-woocommerce' ),
+			'<button type="button" class="btn btn-secondary btn-sm" disabled>' . esc_html__( 'Add rule', 'product-xml-feeds-for-woocommerce' ) . '</button>'
+		);
+		?>
+	</section>
+	<section class="card">
+		<h2 class="section-label"><?php esc_html_e( 'EU pack', 'product-xml-feeds-for-woocommerce' ); ?></h2>
+		<?php
+		Alg_WC_PXF_Admin_UI::pro_setting( __( 'Lowest price of the last 30 days (EU Omnibus rule)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'The crossed-out price in the feed follows the EU rule for sales.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Lowest price of the last 30 days (EU Omnibus rule)', 'product-xml-feeds-for-woocommerce' ) ) );
+		Alg_WC_PXF_Admin_UI::pro_setting( __( 'Unit price (for example 500 ml, priced per 100 ml)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Read from a product attribute or custom field.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::pro_toggle( __( 'Unit price (for example 500 ml, priced per 100 ml)', 'product-xml-feeds-for-woocommerce' ) ) );
+		Alg_WC_PXF_Admin_UI::pro_setting( __( 'EU energy label (EPREL number)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Sent to Google as the energy label certification.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::pro_toggle( __( 'EU energy label (EPREL number)', 'product-xml-feeds-for-woocommerce' ) ) );
+		?>
+	</section>
+	<?php
+endif;
+/**
+ * Cards for this feed's "Rules and EU" tab (Pro modules). Fields named config[...] are saved with the feed (sanitize them
+ * on `alg_wc_pxf_sanitize_config` and `alg_wc_pxf_admin_sanitize_config`).
+ *
+ * @param int   $feed_id Feed id.
+ * @param array $config  Feed config.
+ */
+do_action( 'alg_wc_pxf_feed_rules_pane', $feed_id, $config );
+?>
+</div>
 </div>
 
 <div class="savebar"><button class="btn btn-danger" type="submit" name="pxf_delete" value="1" data-pxf-delete formnovalidate><?php esc_html_e( 'Delete feed', 'product-xml-feeds-for-woocommerce' ); ?></button><span class="small muted" data-pxf-savestate style="margin-left:auto"></span><button class="btn btn-primary" type="submit"><?php esc_html_e( 'Save', 'product-xml-feeds-for-woocommerce' ); ?></button></div>

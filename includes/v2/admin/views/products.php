@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin view: product check (validator results).
  *
- * @version 4.1.1
+ * @version 4.1.2
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -54,6 +54,7 @@ foreach ( isset( $data['top'] ) ? (array) $data['top'] : array() as $row ) {
 // One row per issue code: severity, field and fix from the run (top reasons), else the validator defaults; the
 // plain reason line ("12 products have no brand") from the validator.
 $has_validator = class_exists( 'Alg_WC_PXF_Validator' );
+$ch_fields     = Alg_WC_PXF_Admin::channel_fields( isset( $current['channel'] ) ? $current['channel'] : '' );
 $summary       = array();
 $totals        = array(
 	'written'  => isset( $data['written'] ) ? (int) $data['written'] : 0,
@@ -64,7 +65,7 @@ $totals        = array(
 foreach ( $counts as $code => $count ) {
 	$code = (string) $code;
 	$one  = isset( $details[ $code ] ) ? $details[ $code ] : array();
-	$sev  = ! empty( $one['severity'] ) ? $one['severity'] : ( $has_validator ? Alg_WC_PXF_Validator::severity_of( $code ) : 'warning' );
+	$sev  = ! empty( $one['severity'] ) ? $one['severity'] : ( $has_validator ? Alg_WC_PXF_Validator::severity_of( $code, $ch_fields ) : 'warning' );
 	$fld  = ! empty( $one['field'] ) ? $one['field'] : ( $has_validator ? Alg_WC_PXF_Validator::field_of( $code ) : '' );
 	$fix  = ! empty( $one['fix'] ) ? $one['fix'] : ( $has_validator ? Alg_WC_PXF_Validator::fix_for( $fld, $code ) : 'product' );
 	$msg  = $has_validator ? Alg_WC_PXF_Validator::reason( $code, $count ) : ( ! empty( $one['message'] ) ? $one['message'] : $code );

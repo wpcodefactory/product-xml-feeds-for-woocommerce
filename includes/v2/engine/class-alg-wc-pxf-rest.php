@@ -494,8 +494,20 @@ class Alg_WC_PXF_REST {
 			$model  = Alg_WC_PXF_Product_Data::model( $product, $config );
 			$items  = is_callable( array( 'Alg_WC_PXF_Mapper', 'items' ) ) ? (array) Alg_WC_PXF_Mapper::items( $model, $channel, $config ) : array( Alg_WC_PXF_Mapper::item( $model, $channel, $config ) );
 			$items  = array_values( array_filter( $items, 'is_array' ) );
-			$item   = isset( $items[0] ) ? $items[0] : array();
 			$issues = array();
+			foreach ( $items as $i => $one ) {
+				if ( ! empty( $one['_exclude'] ) ) {
+					unset( $items[ $i ]['_exclude'] );
+					$issues[] = array(
+						'code'     => 'left_out_by_rule',
+						'field'    => '',
+						'severity' => 'warning',
+						'message'  => __( 'A rule of this feed leaves this product out.', 'product-xml-feeds-for-woocommerce' ),
+						'fix'      => '',
+					);
+				}
+			}
+			$item   = isset( $items[0] ) ? $items[0] : array();
 			if ( class_exists( 'Alg_WC_PXF_Validator' ) ) {
 				foreach ( $items as $one ) {
 					if ( ! isset( $one['_raw'] ) ) {

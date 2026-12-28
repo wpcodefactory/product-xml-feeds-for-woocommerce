@@ -1034,11 +1034,11 @@ class Alg_WC_Product_XML_Feeds_Settings_Feed extends Alg_WC_Product_XML_Feeds_Se
 			),
 			array(
 				'title'    => __( 'Custom meta filter', 'product-xml-feeds-for-woocommerce' ),
-				'desc'     => __( 'Meta key, compare, value (comma separated)', 'product-xml-feeds-for-woocommerce' ) . ' ' .
+				'desc'     => __( 'Meta key, compare, value (comma separated, no spaces around the commas)', 'product-xml-feeds-for-woocommerce' ) . ' ' .
 					sprintf(
 						/* Translators: %s: Meta key, compare, value. */
 						__( 'E.g.: %s', 'product-xml-feeds-for-woocommerce' ),
-						'<code>meta_key, = , value</code>'
+						'<code>meta_key,=,value</code>'
 					),
 				'desc_tip' => __( 'To include products from selected custom meta value only, enter meta information here as per instruction.', 'product-xml-feeds-for-woocommerce' ) . ' ' .
 					__( 'Leave blank to include all products.', 'product-xml-feeds-for-woocommerce' ),

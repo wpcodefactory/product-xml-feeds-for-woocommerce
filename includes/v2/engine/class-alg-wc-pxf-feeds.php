@@ -144,7 +144,23 @@ class Alg_WC_PXF_Feeds {
 			'custom_template'     => array(),
 			'rules'               => array(),
 			'eu'                  => array(),
+			'corrected'           => '', // See is_corrected().
 		);
+	}
+
+	/**
+	 * is_corrected: whether the feed uses the 4.1.2 corrections (products left out by ID stay out of a feed with only
+	 * products on sale; brands approved on AI review are used). Feeds made before 4.1.2 have '' here and give the same
+	 * file as before, until the merchant turns the corrections on for that feed.
+	 *
+	 * @version 4.1.2
+	 * @since   4.1.2
+	 *
+	 * @param   array $config Feed config.
+	 * @return  bool
+	 */
+	static function is_corrected( $config ) {
+		return is_array( $config ) && ! empty( $config['corrected'] );
 	}
 
 	/**
@@ -272,6 +288,35 @@ class Alg_WC_PXF_Feeds {
 	}
 
 	/**
+	 * keep_same_template: a template that comes back from the screen with other line ends only (browsers change them) stays
+	 * as it was: the saved text, or no text at all for a feed that uses the built-in template.
+	 *
+	 * @version 4.1.2
+	 * @since   4.1.2
+	 *
+	 * @param   array $template Sanitized template parts.
+	 * @param   int   $feed_id  Feed id.
+	 * @return  array
+	 */
+	protected static function keep_same_template( array $template, $feed_id ) {
+		$saved = ( $feed_id ? get_post_meta( absint( $feed_id ), self::META_CONFIG, true ) : array() );
+		$saved = ( is_array( $saved ) && isset( $saved['custom_template'] ) && is_array( $saved['custom_template'] ) ? $saved['custom_template'] : array() );
+		$lf    = function ( $text ) {
+			return str_replace( array( "\r\n", "\r" ), "\n", (string) $text );
+		};
+		foreach ( $template as $key => $text ) {
+			if ( isset( $saved[ $key ] ) ) {
+				if ( is_string( $saved[ $key ] ) && $lf( $saved[ $key ] ) === $lf( $text ) ) {
+					$template[ $key ] = $saved[ $key ];
+				}
+			} elseif ( $feed_id && class_exists( 'Alg_WC_PXF_Mapper' ) && $lf( Alg_WC_PXF_Mapper::custom_template( $key, array() ) ) === $lf( $text ) ) {
+				unset( $template[ $key ] );
+			}
+		}
+		return $template;
+	}
+
+	/**
 	 * merge_defaults.
 	 *
 	 * @version 4.0.0
@@ -327,6 +372,8 @@ class Alg_WC_PXF_Feeds {
 		foreach ( array( 'gzip', 'rebuild_on_change', 'leave_out_errors', 'use_ai_titles', 'use_ai_descriptions' ) as $key ) {
 			$c[ $key ] = self::to_bool( $c[ $key ] );
 		}
+		// 'new': made with the corrections; 'yes': turned on by the merchant; '': works as before 4.1.2.
+		$c['corrected'] = 'new' === $c['corrected'] ? 'new' : ( self::to_bool( $c['corrected'] ) ? 'yes' : '' );
 
 		$c['variation_mode'] = in_array( $c['variation_mode'], self::VARIATION_MODES, true ) ? $c['variation_mode'] : '';
 		$c['schedule']       = in_array( $c['schedule'], self::SCHEDULES, true ) ? $c['schedule'] : 'daily';
@@ -370,6 +417,7 @@ class Alg_WC_PXF_Feeds {
 				$template[ $key ] = wp_check_invalid_utf8( (string) $c['custom_template'][ $key ], true );
 			}
 		}
+		$template = self::keep_same_template( $template, $feed_id );
 		$c['custom_template'] = $template;
 
 		return apply_filters( 'alg_wc_pxf_sanitize_config', $c, $feed_id );
@@ -497,8 +545,9 @@ class Alg_WC_PXF_Feeds {
 		if ( is_wp_error( $feed_id ) ) {
 			return $feed_id;
 		}
-		$config            = array_intersect_key( $args, self::defaults() );
-		$config['channel'] = $channel_id;
+		$config              = array_intersect_key( $args, self::defaults() );
+		$config['channel']   = $channel_id;
+		$config['corrected'] = 'new';
 		if ( ! isset( $config['filters'] ) && $channel && ! empty( $channel['default_filters'] ) && is_array( $channel['default_filters'] ) ) {
 			$config['filters'] = $channel['default_filters']; // The channel's suggested filters for a new feed.
 		}

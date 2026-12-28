@@ -2,7 +2,7 @@
 /**
  * Product XML Feeds for WooCommerce - v2 admin view: settings for all feeds.
  *
- * @version 4.1.1
+ * @version 4.1.2
  * @since   4.0.0
  *
  * @author  WPFactory
@@ -14,6 +14,7 @@ $s       = Alg_WC_PXF_Admin::settings();
 $uploads = wp_upload_dir();
 $dir     = trailingslashit( $uploads['basedir'] ) . 'product-feeds/';
 $ok      = wp_is_writable( file_exists( $dir ) ? $dir : $uploads['basedir'] );
+$cron    = ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON );
 
 Alg_WC_PXF_Admin_UI::page_head(
 	esc_html__( 'Settings', 'product-xml-feeds-for-woocommerce' ),
@@ -28,7 +29,7 @@ Alg_WC_PXF_Admin_UI::page_head(
 		<h2 class="section-label"><?php esc_html_e( 'Updates', 'product-xml-feeds-for-woocommerce' ); ?></h2>
 		<?php
 		Alg_WC_PXF_Admin_UI::setting( __( 'Products per batch', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Lower it if feeds stop on a slow server.', 'product-xml-feeds-for-woocommerce' ), '<input id="pxf-batch" class="input" type="number" min="10" max="500" step="10" name="settings[batch_size]" value="' . esc_attr( $s['batch_size'] ) . '">', 'pxf-batch' );
-		Alg_WC_PXF_Admin_UI::setting( __( 'Update with a server cron job instead (advanced)', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'For sites with WordPress cron turned off. Ask your host to run wp-cron.php every 5 minutes.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'settings[server_cron]', ! empty( $s['server_cron'] ), __( 'Update with a server cron job instead', 'product-xml-feeds-for-woocommerce' ) ) );
+		Alg_WC_PXF_Admin_UI::setting( __( 'WordPress cron', 'product-xml-feeds-for-woocommerce' ), $cron ? esc_html__( 'Feeds update in the background with it. Nothing to set here.', 'product-xml-feeds-for-woocommerce' ) : esc_html__( 'It is turned off on this site, so feeds need a server cron job: ask your host to run wp-cron.php every 5 minutes.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::chip( $cron ? __( 'On', 'product-xml-feeds-for-woocommerce' ) : __( 'Off', 'product-xml-feeds-for-woocommerce' ), $cron ? 'ok' : 'warn' ) );
 		Alg_WC_PXF_Admin_UI::setting( __( 'Feed files folder', 'product-xml-feeds-for-woocommerce' ), '<span class="code">' . esc_html( str_replace( wp_normalize_path( ABSPATH ), '', wp_normalize_path( $dir ) ) ) . '</span>', Alg_WC_PXF_Admin_UI::chip( $ok ? __( 'Writable', 'product-xml-feeds-for-woocommerce' ) : __( 'Not writable', 'product-xml-feeds-for-woocommerce' ), $ok ? 'ok' : 'bad' ) );
 		?>
 	</section>
@@ -64,7 +65,7 @@ Alg_WC_PXF_Admin_UI::page_head(
 	</section>
 	<section class="card danger">
 		<h2 class="section-label"><?php esc_html_e( 'Careful here', 'product-xml-feeds-for-woocommerce' ); ?></h2>
-		<?php Alg_WC_PXF_Admin_UI::setting( __( 'Remove feeds and files when the plugin is deleted', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Feed settings and files in product-feeds are deleted. Classic feeds are not touched.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'settings[remove_on_uninstall]', ! empty( $s['remove_on_uninstall'] ), __( 'Remove feeds and files when the plugin is deleted', 'product-xml-feeds-for-woocommerce' ) ) ); ?>
+		<?php Alg_WC_PXF_Admin_UI::setting( __( 'Remove feeds and files when the plugin is deleted', 'product-xml-feeds-for-woocommerce' ), esc_html__( 'Feed settings and files in product-feeds are deleted, and channels can no longer read those links. Nothing is deleted while the free or Pro version is still installed. Classic feeds are not touched.', 'product-xml-feeds-for-woocommerce' ), Alg_WC_PXF_Admin_UI::toggle( 'settings[remove_data]', ! empty( $s['remove_data'] ), __( 'Remove feeds and files when the plugin is deleted', 'product-xml-feeds-for-woocommerce' ) ) ); ?>
 	</section>
 	<div class="savebar"><button class="btn btn-primary" type="submit"><?php esc_html_e( 'Save changes', 'product-xml-feeds-for-woocommerce' ); ?></button></div>
 </form>

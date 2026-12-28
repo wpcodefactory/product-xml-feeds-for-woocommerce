@@ -104,6 +104,18 @@
 .pxf-app .toggle input[type=checkbox]:checked::after{left:19px}
 .pxf-app .toggle .state{min-width:24px}
 
+/* Rules (one card per rule) */
+.pxf-app .rule{border:1px solid var(--line);border-radius:16px;padding:0;margin:var(--s4) 0 0;min-inline-size:0;overflow:hidden}
+.pxf-app .rule-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s2) var(--s4);background:var(--surface-2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pxf-app .rule-head-ctl{display:flex;gap:var(--s3);align-items:center}
+.pxf-app .rule-part{display:grid;grid-template-columns:80px minmax(0,1fr);gap:var(--s3);padding:var(--s3) var(--s4)}
+.pxf-app .rule-part + .rule-part{border-top:1px solid var(--line)}
+.pxf-app .rule-label{font-weight:700;padding-top:9px}
+.pxf-app .rule-match{width:auto;max-width:100%;margin-bottom:var(--s2)}
+.pxf-app .rule-line{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;margin-bottom:var(--s2)}
+.pxf-app .rule-line > .input,.pxf-app .rule-line > .select{flex:1 1 150px;width:auto;min-width:0}
+@media (max-width:640px){.pxf-app .rule-part{grid-template-columns:minmax(0,1fr)}.pxf-app .rule-label{padding-top:0}.pxf-app .rule-line > .input,.pxf-app .rule-line > .select{flex-basis:100%}}
+
 /* Rows and settings rows */
 .pxf-app .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s3) var(--s5);border-bottom:1px solid var(--line)}
 .pxf-app .row:last-child{border-bottom:0}

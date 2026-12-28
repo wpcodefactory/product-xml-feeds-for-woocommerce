@@ -160,6 +160,10 @@ class Alg_WC_PXF_Product_Data {
 		if ( '' === $brand ) {
 			$brand = self::mapped( 'brand', $mapping, $product, $parent );
 		}
+		$ai_attrs = self::ai_attributes( $product, $parent );
+		if ( '' === $brand && ! empty( $ai_attrs['brand'] ) && ! empty( $config['corrected'] ) ) {
+			$brand = trim( (string) $ai_attrs['brand'] );
+		}
 
 		// Categories.
 		$product_type = '';
@@ -178,7 +182,6 @@ class Alg_WC_PXF_Product_Data {
 
 		// Apparel attributes: attribute names first, then approved AI values.
 		$detected = self::detect( $attributes );
-		$ai_attrs = self::ai_attributes( $product, $parent );
 		foreach ( array( 'color', 'size', 'material', 'pattern', 'gender', 'age_group' ) as $key ) {
 			if ( '' === $detected[ $key ] && isset( $ai_attrs[ $key ] ) && is_scalar( $ai_attrs[ $key ] ) ) {
 				$detected[ $key ] = trim( (string) $ai_attrs[ $key ] );

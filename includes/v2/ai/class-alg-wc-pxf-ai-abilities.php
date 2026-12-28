@@ -318,7 +318,8 @@ class Alg_WC_PXF_AI_Abilities {
 			$lines[] = (string) $state['error'];
 		}
 		if ( ! empty( $state['issues'] ) && is_array( $state['issues'] ) && class_exists( 'Alg_WC_PXF_Validator' ) ) {
-			foreach ( Alg_WC_PXF_Validator::summary( $state['issues'], 5 )['top'] as $row ) {
+			$spec = Alg_WC_PXF_Feeds::channel( Alg_WC_PXF_Feeds::get_config( $id )['channel'] );
+			foreach ( Alg_WC_PXF_Validator::summary( $state['issues'], 5, isset( $spec['fields'] ) ? (array) $spec['fields'] : array() )['top'] as $row ) {
 				$lines[] = $row['reason'];
 			}
 		}

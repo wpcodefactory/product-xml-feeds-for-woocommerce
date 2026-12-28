@@ -609,7 +609,11 @@ class Alg_WC_PXF_Engine {
 		}
 		$not_in = array_map( 'intval', $f['exclude_ids'] );
 		if ( 'yes' === $f['on_sale'] ) {
-			$on_sale          = array_map( 'intval', wc_get_product_ids_on_sale() );
+			$on_sale = array_map( 'intval', wc_get_product_ids_on_sale() );
+			if ( Alg_WC_PXF_Feeds::is_corrected( $config ) ) {
+				// WP_Query ignores post__not_in when post__in is set.
+				$on_sale = array_values( array_diff( $on_sale, $not_in ) );
+			}
 			$args['post__in'] = ! empty( $on_sale ) ? $on_sale : array( 0 );
 		} elseif ( 'no' === $f['on_sale'] ) {
 			// Variable products with some variations on sale stay in; each variation is checked on its own.

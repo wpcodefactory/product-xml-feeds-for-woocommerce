@@ -279,18 +279,19 @@ class Alg_WC_PXF_Validator {
 	 * Accepts a flat list of issues, a list of issue lists (by product), or counts by code (as the engine keeps
 	 * them in the feed state).
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.2
 	 * @since   4.0.0
 	 *
 	 * @param   array $issues Issues.
 	 * @param   int   $top    How many top reasons.
+	 * @param   array $fields Fields of the feed's channel (optional, for counts without details).
 	 * @return  array errors, warnings, total, products (with issues, when known), by_code (code => count, severity, field, fix, reason), top (list of the same, most frequent first).
 	 */
-	static function summary( array $issues, $top = 5 ) {
+	static function summary( array $issues, $top = 5, array $fields = array() ) {
 		$by_code  = array();
 		$products = 0;
 		$known    = false;
-		$add      = function ( $code, $count, $severity = '', $field = '', $fix = '' ) use ( &$by_code ) {
+		$add      = function ( $code, $count, $severity = '', $field = '', $fix = '' ) use ( &$by_code, $fields ) {
 			$code = sanitize_key( $code );
 			if ( '' === $code || $count <= 0 ) {
 				return;
@@ -299,7 +300,7 @@ class Alg_WC_PXF_Validator {
 				$by_code[ $code ] = array(
 					'code'     => $code,
 					'count'    => 0,
-					'severity' => '' !== $severity ? $severity : self::severity_of( $code ),
+					'severity' => '' !== $severity ? $severity : self::severity_of( $code, $fields ),
 					'field'    => '' !== $field ? $field : self::field_of( $code ),
 					'fix'      => '' !== $fix ? $fix : self::fix_for( self::field_of( $code ), $code ),
 				);
@@ -675,16 +676,36 @@ class Alg_WC_PXF_Validator {
 	}
 
 	/**
-	 * Default severity of a code (for counts without details).
+	 * Severity of a code (for counts without details), the same as check() gives it when the channel's fields are known:
+	 * a recommended field that is missing is a warning, a required field that is too long is an error.
 	 *
-	 * @version 4.0.0
+	 * @version 4.1.2
 	 * @since   4.0.0
 	 *
-	 * @param   string $code Code.
+	 * @param   string $code   Code.
+	 * @param   array  $fields Fields of the feed's channel (optional).
 	 * @return  string
 	 */
-	static function severity_of( $code ) {
-		return in_array( $code, array( 'missing_identifiers', 'identifier_conflict', 'title_promo', 'title_all_caps' ), true ) || 0 === strpos( $code, 'too_long_' ) ? 'warning' : 'error';
+	static function severity_of( $code, array $fields = array() ) {
+		$code = (string) $code;
+		if ( in_array( $code, array( 'missing_identifiers', 'identifier_conflict', 'title_promo', 'title_all_caps' ), true ) ) {
+			return 'warning';
+		}
+		$too_long = ( 0 === strpos( $code, 'too_long_' ) );
+		if ( $too_long || 0 === strpos( $code, 'missing_' ) ) {
+			$name = substr( $code, $too_long ? 9 : 8 );
+			foreach ( $fields as $field => $spec ) {
+				if ( sanitize_key( $field ) !== $name ) {
+					continue; // Codes are kept in lower case, field names are not ("PRODUCTNAME").
+				}
+				$required = is_array( $spec ) && isset( $spec['required'] ) ? $spec['required'] : false;
+				if ( $too_long ) {
+					return true === $required ? 'error' : 'warning';
+				}
+				return 'recommended' === $required ? 'warning' : 'error';
+			}
+		}
+		return $too_long ? 'warning' : 'error';
 	}
 
 	/**

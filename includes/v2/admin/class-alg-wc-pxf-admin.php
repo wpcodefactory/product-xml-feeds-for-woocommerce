@@ -407,8 +407,9 @@ class Alg_WC_PXF_Admin {
 		 */
 		return wp_parse_args( get_option( self::OPTION, array() ), (array) apply_filters( 'alg_wc_pxf_admin_settings_defaults', array(
 			'batch_size'          => 100,
-			'server_cron'         => false,
-			'remove_on_uninstall' => false,
+			'server_cron'         => false, // Not used since 4.1.2; the saved value is kept.
+			'remove_on_uninstall' => false, // Had no effect before 4.1.2 and still has none; 'remove_data' replaces it.
+			'remove_data'         => false,
 		) ) );
 	}
 
@@ -652,10 +653,12 @@ class Alg_WC_PXF_Admin {
 	static function post_save_settings() {
 		self::check_post( 'alg_wc_pxf_save_settings' );
 		$p = isset( $_POST['settings'] ) ? (array) wp_unslash( $_POST['settings'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below.
+		$old      = self::settings();
 		$settings = array(
 			'batch_size'          => max( 10, min( 500, absint( isset( $p['batch_size'] ) ? $p['batch_size'] : 100 ) ) ),
-			'server_cron'         => ! empty( $p['server_cron'] ),
-			'remove_on_uninstall' => ! empty( $p['remove_on_uninstall'] ),
+			'server_cron'         => ! empty( $old['server_cron'] ),
+			'remove_on_uninstall' => ! empty( $old['remove_on_uninstall'] ),
+			'remove_data'         => ! empty( $p['remove_data'] ),
 		);
 		/**
 		 * Settings saved from Product Feeds > Settings. Modules add their own sanitized keys from $p.
@@ -702,7 +705,7 @@ class Alg_WC_PXF_Admin {
 		if ( isset( $in['schedule'] ) && in_array( $in['schedule'], $schedules, true ) ) {
 			$out['schedule'] = $in['schedule'];
 		}
-		$bools = array( 'gzip', 'use_ai_titles', 'use_ai_descriptions' );
+		$bools = array( 'gzip', 'use_ai_titles', 'use_ai_descriptions', 'corrected' );
 		if ( Alg_WC_PXF::is_pro() ) {
 			$bools = array_merge( $bools, array( 'rebuild_on_change', 'leave_out_errors' ) );
 		}
