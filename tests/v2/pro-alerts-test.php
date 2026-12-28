@@ -231,7 +231,8 @@ update_post_meta( $feed, '_alg_pxf_state', alg_pxf_state( array() ) );
 delete_post_meta( $feed, '_alg_pxf_alerts' );
 alg_pxf_mail_reset();
 $issues = array(
-	'missing_brand'  => 6,
+	'missing_title'  => 6,
+	'missing_brand'  => 8, // Recommended on Google, so a warning: it never leaves a product out either.
 	'price_zero'     => 2,
 	'missing_image'  => 4,
 	'missing_gtin'   => 1,
@@ -244,6 +245,7 @@ $m = $mails ? $mails[0] : array( 'subject' => '', 'message' => '' );
 alg_pxf_at( 'left out: subject', false !== strpos( $m['subject'], 'Products left out of PXF alerts test feed' ), $m['subject'] );
 alg_pxf_at( 'left out: count without rule exclusions (7 - 2 = 5)', false !== strpos( $m['message'], 'left out 5 products because they have errors' ), $m['message'] );
 $reasons = array_values( array_filter( explode( "\n", $m['message'] ), function ( $l ) { return 0 === strpos( $l, '- ' ); } ) );
+alg_pxf_at( 'left out: a missing recommended field is not given as a reason', false === strpos( $m['message'], '8 products' ), $m['message'] );
 alg_pxf_at( 'left out: top 3 reasons, most frequent first', 3 === count( $reasons ) && false !== strpos( $reasons[0], '6 products' ) && false !== strpos( $reasons[1], '4 products' ) && false !== strpos( $reasons[2], '2 products' ), $reasons );
 alg_pxf_at( 'left out: warnings are not reasons', false === strpos( $m['message'], 'capital letters' ), $m['message'] );
 alg_pxf_at( 'left out: link to Product check', false !== strpos( $m['message'], $products_url ), $m['message'] );
