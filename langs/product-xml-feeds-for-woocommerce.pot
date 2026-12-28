@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Product XML Feeds for WooCommerce 4.1.1\n"
+"Project-Id-Version: Product XML Feeds for WooCommerce 4.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/product-xml-feeds-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T20:21:38+00:00\n"
+"POT-Creation-Date: 2026-12-28T08:26:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-xml-feeds-for-woocommerce\n"
@@ -88,7 +88,7 @@ msgstr ""
 
 #: includes/class-alg-wc-product-xml-feeds.php:133
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:55
-#: includes/v2/admin/views/settings.php:19
+#: includes/v2/admin/views/settings.php:20
 msgid "Settings"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgid "Sorting: Order by"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:776
-#: includes/v2/admin/views/edit.php:142
+#: includes/v2/admin/views/edit.php:145
 #: includes/v2/channels/specs/bestprice.php:49
 #: includes/v2/channels/specs/ceneo.php:48
 #: includes/v2/channels/specs/google.php:41
@@ -316,7 +316,7 @@ msgstr ""
 #: includes/v2/channels/specs/pricerunner.php:33
 #: includes/v2/channels/specs/skroutz.php:48
 #: includes/v2/channels/specs/tiktok.php:43
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:620
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:621
 msgid "Product ID"
 msgstr ""
 
@@ -330,7 +330,7 @@ msgstr ""
 #: includes/v2/channels/specs/pricerunner.php:34
 #: includes/v2/channels/specs/skroutz.php:49
 #: includes/v2/channels/specs/tiktok.php:44
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:621
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:622
 msgid "Title"
 msgstr ""
 
@@ -477,7 +477,7 @@ msgid "Products scope"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:907
-#: includes/v2/admin/views/edit.php:302
+#: includes/v2/admin/views/edit.php:305
 msgid "All products"
 msgstr ""
 
@@ -520,8 +520,8 @@ msgid "Extra Products Filtering Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:943
-#: includes/v2/admin/views/edit.php:147
-#: includes/v2/admin/views/edit.php:283
+#: includes/v2/admin/views/edit.php:150
+#: includes/v2/admin/views/edit.php:286
 #: includes/v2/channels/specs/google.php:59
 #: includes/v2/channels/specs/openai.php:42
 #: includes/v2/channels/specs/pricerunner.php:40
@@ -534,17 +534,17 @@ msgid "Possible values (multiselect): In stock, Out of stock, On backorder."
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:951
-#: includes/v2/admin/views/edit.php:280
+#: includes/v2/admin/views/edit.php:283
 msgid "In stock"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:952
-#: includes/v2/admin/views/edit.php:280
+#: includes/v2/admin/views/edit.php:283
 msgid "Out of stock"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:953
-#: includes/v2/admin/views/edit.php:280
+#: includes/v2/admin/views/edit.php:283
 msgid "On backorder"
 msgstr ""
 
@@ -628,7 +628,7 @@ msgid "Custom meta filter"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:1037
-msgid "Meta key, compare, value (comma separated)"
+msgid "Meta key, compare, value (comma separated, no spaces around the commas)"
 msgstr ""
 
 #: includes/settings/class-alg-wc-product-xml-feeds-settings-feed.php:1043
@@ -788,7 +788,7 @@ msgid "Any"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:51
-#: includes/v2/admin/views/edit.php:76
+#: includes/v2/admin/views/edit.php:77
 #: includes/v2/admin/views/feeds.php:70
 #: includes/v2/admin/views/new.php:53
 msgid "Feeds"
@@ -831,7 +831,7 @@ msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:78
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:172
-#: includes/v2/admin/views/settings.php:63
+#: includes/v2/admin/views/settings.php:64
 msgid "Classic feeds"
 msgstr ""
 
@@ -862,12 +862,14 @@ msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:168
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:291
+#: includes/v2/admin/views/settings.php:32
 msgid "On"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:168
 #: includes/v2/admin/class-alg-wc-pxf-admin-ui.php:235
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:292
+#: includes/v2/admin/views/settings.php:32
 msgid "Off"
 msgstr ""
 
@@ -900,17 +902,17 @@ msgid "Select the link and copy it by hand."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:295
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:487
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:488
 msgid "Saved."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:296
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:492
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:493
 msgid "Something went wrong. Nothing was changed."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:302
-#: includes/v2/admin/views/edit.php:72
+#: includes/v2/admin/views/edit.php:73
 #: includes/v2/admin/views/feeds.php:103
 msgid "Update now"
 msgstr ""
@@ -928,37 +930,37 @@ msgid "Feed updated: %1$s products, %2$s left out."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:307
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:489
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:490
 msgid "Update started. You can leave this page."
 msgstr ""
 
 #. translators: 1: filled required fields, 2: required fields.
 #. translators: 1: filled, 2: total.
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:309
-#: includes/v2/admin/views/edit.php:181
+#: includes/v2/admin/views/edit.php:184
 #, php-format
 msgid "%1$s of %2$s filled"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:310
-#: includes/v2/admin/views/edit.php:235
+#: includes/v2/admin/views/edit.php:238
 msgid "empty"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:311
-#: includes/v2/admin/views/edit.php:265
+#: includes/v2/admin/views/edit.php:268
 msgid "No problems for this product."
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:312
-#: includes/v2/admin/views/edit.php:262
-#: includes/v2/admin/views/products.php:118
+#: includes/v2/admin/views/edit.php:265
+#: includes/v2/admin/views/products.php:119
 msgid "Error"
 msgstr ""
 
 #: includes/v2/admin/class-alg-wc-pxf-admin.php:313
-#: includes/v2/admin/views/edit.php:262
-#: includes/v2/admin/views/products.php:118
+#: includes/v2/admin/views/edit.php:265
+#: includes/v2/admin/views/products.php:119
 msgid "Warning"
 msgstr ""
 
@@ -1005,25 +1007,25 @@ msgstr ""
 msgid "Delete this feed? The file stops working for the channel. Classic feeds are not touched."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:468
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:524
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:469
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:525
 msgid "Sorry, you are not allowed to manage feeds."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:488
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:489
 msgid "Feed created. The first file is being built now."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:490
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:491
 msgid "Feed deleted."
 msgstr ""
 
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:491
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:492
 msgid "Template copied into this new feed. Your classic feed is unchanged and keeps its link. This feed has its own link: use it when you are ready."
 msgstr ""
 
 #. translators: %s: list of classic settings.
-#: includes/v2/admin/class-alg-wc-pxf-admin.php:508
+#: includes/v2/admin/class-alg-wc-pxf-admin.php:509
 #, php-format
 msgid "Not copied (no match in new feeds): %s."
 msgstr ""
@@ -1152,7 +1154,7 @@ msgstr ""
 #: includes/v2/admin/views/categories.php:30
 #: includes/v2/channels/specs/google.php:77
 #: includes/v2/channels/specs/tiktok.php:55
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:639
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:640
 msgid "Google category"
 msgstr ""
 
@@ -1188,7 +1190,7 @@ msgstr ""
 
 #. translators: 1: matched, 2: total.
 #: includes/v2/admin/views/categories.php:50
-#: includes/v2/admin/views/edit.php:396
+#: includes/v2/admin/views/edit.php:443
 msgid "Save"
 msgstr ""
 
@@ -1205,7 +1207,7 @@ msgid "Template"
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:24
-#: includes/v2/admin/views/edit.php:187
+#: includes/v2/admin/views/edit.php:190
 msgid "Fields"
 msgstr ""
 
@@ -1217,87 +1219,91 @@ msgstr ""
 msgid "Schedule and file"
 msgstr ""
 
+#: includes/v2/admin/views/edit.php:27
+msgid "Rules and EU"
+msgstr ""
+
 #. translators: 1: date, 2: number of products, 3: number left out.
-#: includes/v2/admin/views/edit.php:56
+#: includes/v2/admin/views/edit.php:57
 #, php-format
 msgid "Updated %1$s: %2$s products, %3$s left out."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:60
+#: includes/v2/admin/views/edit.php:61
 msgid "See why"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:64
+#: includes/v2/admin/views/edit.php:65
 msgid "The first file is being built now. You can leave this page."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:66
+#: includes/v2/admin/views/edit.php:67
 msgid "Not built yet. Press Update now to build the first file."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:84
+#: includes/v2/admin/views/edit.php:85
 msgid "Feed link"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:85
+#: includes/v2/admin/views/edit.php:86
 msgid "Give this link to the channel once. It stays the same after every update."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:88
+#: includes/v2/admin/views/edit.php:89
 msgid "Feed settings"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:103
+#: includes/v2/admin/views/edit.php:104
 msgid "Start of the file"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:103
+#: includes/v2/admin/views/edit.php:104
 msgid "Written once, before the products."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:104
+#: includes/v2/admin/views/edit.php:105
 msgid "One product"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:104
+#: includes/v2/admin/views/edit.php:105
 msgid "Written for every product."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:105
+#: includes/v2/admin/views/edit.php:106
 msgid "End of the file"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:105
+#: includes/v2/admin/views/edit.php:106
 msgid "Written once, after the products."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:111
+#: includes/v2/admin/views/edit.php:112
 msgid "Write the file with the same shortcodes as the classic feeds, for example [alg_product_name cdata=\"yes\"] or [alg_product_price]."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:124
-#: includes/v2/admin/views/edit.php:244
+#: includes/v2/admin/views/edit.php:127
+#: includes/v2/admin/views/edit.php:247
 msgid "Preview"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:125
-#: includes/v2/admin/views/edit.php:245
+#: includes/v2/admin/views/edit.php:128
+#: includes/v2/admin/views/edit.php:248
 msgid "Preview product"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:133
+#: includes/v2/admin/views/edit.php:136
 msgid "Shows one product with the saved template. Press Save to see your changes here."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:142
+#: includes/v2/admin/views/edit.php:145
 msgid "Product name"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:143
+#: includes/v2/admin/views/edit.php:146
 msgid "AI title (approved)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:143
+#: includes/v2/admin/views/edit.php:146
 #: includes/v2/channels/specs/ceneo.php:59
 #: includes/v2/channels/specs/google.php:49
 #: includes/v2/channels/specs/heureka.php:52
@@ -1306,19 +1312,19 @@ msgstr ""
 #: includes/v2/channels/specs/pricerunner.php:48
 #: includes/v2/channels/specs/skroutz.php:60
 #: includes/v2/channels/specs/tiktok.php:45
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:622
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:623
 msgid "Description"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:144
+#: includes/v2/admin/views/edit.php:147
 msgid "Short description"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:144
+#: includes/v2/admin/views/edit.php:147
 msgid "AI description (approved)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:145
+#: includes/v2/admin/views/edit.php:148
 #: includes/v2/channels/specs/bestprice.php:51
 #: includes/v2/channels/specs/ceneo.php:49
 #: includes/v2/channels/specs/google.php:56
@@ -1331,7 +1337,7 @@ msgstr ""
 msgid "Product page link"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:145
+#: includes/v2/admin/views/edit.php:148
 #: includes/v2/channels/specs/bestprice.php:52
 #: includes/v2/channels/specs/ceneo.php:57
 #: includes/v2/channels/specs/google.php:57
@@ -1339,60 +1345,60 @@ msgstr ""
 #: includes/v2/channels/specs/openai.php:41
 #: includes/v2/channels/specs/pricerunner.php:46
 #: includes/v2/channels/specs/skroutz.php:51
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:624
 #: includes/v2/validator/class-alg-wc-pxf-validator.php:625
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:626
 msgid "Main image"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:146
+#: includes/v2/admin/views/edit.php:149
 msgid "Gallery images"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:146
+#: includes/v2/admin/views/edit.php:149
 msgid "Regular price"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:147
+#: includes/v2/admin/views/edit.php:150
 #: includes/v2/channels/specs/google.php:62
 #: includes/v2/channels/specs/openai.php:46
 #: includes/v2/channels/specs/tiktok.php:58
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:627
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:628
 msgid "Sale price"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:148
+#: includes/v2/admin/views/edit.php:151
 msgid "Stock quantity"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:148
+#: includes/v2/admin/views/edit.php:151
 #: includes/v2/channels/specs/google.php:64
 #: includes/v2/channels/specs/idealo.php:57
 #: includes/v2/channels/specs/openai.php:52
 #: includes/v2/channels/specs/pricerunner.php:49
 #: includes/v2/channels/specs/tiktok.php:47
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:638
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:639
 msgid "Condition"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:149
+#: includes/v2/admin/views/edit.php:152
 msgid "GTIN, UPC, EAN or ISBN (WooCommerce)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:149
+#: includes/v2/admin/views/edit.php:152
 #: includes/v2/channels/specs/skroutz.php:76
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:631
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:632
 msgid "MPN"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:150
+#: includes/v2/admin/views/edit.php:153
 msgid "Brand (WooCommerce Brands)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:150
+#: includes/v2/admin/views/edit.php:153
 msgid "Google category (category map)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:151
+#: includes/v2/admin/views/edit.php:154
 #: includes/v2/channels/specs/bestprice.php:55
 #: includes/v2/channels/specs/ceneo.php:55
 #: includes/v2/channels/specs/heureka.php:60
@@ -1403,405 +1409,460 @@ msgstr ""
 msgid "Category path"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:151
+#: includes/v2/admin/views/edit.php:154
 msgid "Parent ID (variations)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:152
+#: includes/v2/admin/views/edit.php:155
 #: includes/v2/channels/specs/bestprice.php:63
 #: includes/v2/channels/specs/google.php:71
 #: includes/v2/channels/specs/idealo.php:54
 #: includes/v2/channels/specs/openai.php:54
 #: includes/v2/channels/specs/skroutz.php:63
 #: includes/v2/channels/specs/tiktok.php:62
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:632
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:633
 msgid "Color"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:152
+#: includes/v2/admin/views/edit.php:155
 #: includes/v2/channels/specs/google.php:72
 #: includes/v2/channels/specs/idealo.php:53
 #: includes/v2/channels/specs/openai.php:55
 #: includes/v2/channels/specs/skroutz.php:72
 #: includes/v2/channels/specs/tiktok.php:63
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:633
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:634
 msgid "Size"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:153
+#: includes/v2/admin/views/edit.php:156
 #: includes/v2/channels/specs/google.php:75
 #: includes/v2/channels/specs/openai.php:56
 #: includes/v2/channels/specs/tiktok.php:64
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:634
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:635
 msgid "Material"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:153
+#: includes/v2/admin/views/edit.php:156
 #: includes/v2/channels/specs/google.php:73
 #: includes/v2/channels/specs/openai.php:57
 #: includes/v2/channels/specs/tiktok.php:61
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:636
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:637
 msgid "Gender"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:154
+#: includes/v2/admin/views/edit.php:157
 #: includes/v2/channels/specs/google.php:74
 #: includes/v2/channels/specs/openai.php:58
 #: includes/v2/channels/specs/tiktok.php:60
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:637
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:638
 msgid "Age group"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:154
+#: includes/v2/admin/views/edit.php:157
 #: includes/v2/channels/specs/bestprice.php:64
 #: includes/v2/channels/specs/openai.php:59
 msgid "Weight"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:158
+#: includes/v2/admin/views/edit.php:161
 msgid "Basic"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:158
+#: includes/v2/admin/views/edit.php:161
 msgid "Price and stock"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:159
+#: includes/v2/admin/views/edit.php:162
 msgid "Category"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:159
+#: includes/v2/admin/views/edit.php:162
 msgid "Identifiers"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:160
+#: includes/v2/admin/views/edit.php:163
 msgid "Details"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:160
+#: includes/v2/admin/views/edit.php:163
 #: includes/v2/channels/specs/google.php:79
 #: includes/v2/channels/specs/tiktok.php:66
 msgid "Shipping"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:181
+#: includes/v2/admin/views/edit.php:184
 msgid "Required fields"
 msgstr ""
 
 #. translators: 1: filled, 2: total.
-#: includes/v2/admin/views/edit.php:182
+#: includes/v2/admin/views/edit.php:185
 #, php-format
 msgid "%1$s of %2$s required fields filled"
 msgstr ""
 
 #. translators: 1: filled, 2: total.
-#: includes/v2/admin/views/edit.php:183
+#: includes/v2/admin/views/edit.php:186
 msgid "Show fields"
 msgstr ""
 
 #. translators: 1: filled, 2: total.
-#: includes/v2/admin/views/edit.php:183
-#: includes/v2/admin/views/edit.php:203
+#: includes/v2/admin/views/edit.php:186
+#: includes/v2/admin/views/edit.php:206
 msgid "Required"
 msgstr ""
 
 #. translators: 1: filled, 2: total.
-#: includes/v2/admin/views/edit.php:183
+#: includes/v2/admin/views/edit.php:186
 msgid "All"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:185
+#: includes/v2/admin/views/edit.php:188
 msgid "Filled from your products automatically. Change a source only when your data lives somewhere else."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:197
+#: includes/v2/admin/views/edit.php:200
 msgid "none"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:205
+#: includes/v2/admin/views/edit.php:208
 msgid "Recommended"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:205
+#: includes/v2/admin/views/edit.php:208
 msgid "Sometimes required"
 msgstr ""
 
 #. translators: %s: field name.
-#: includes/v2/admin/views/edit.php:210
+#: includes/v2/admin/views/edit.php:213
 #, php-format
 msgid "Source for %s"
 msgstr ""
 
 #. translators: %s: default source.
-#: includes/v2/admin/views/edit.php:212
+#: includes/v2/admin/views/edit.php:215
 #, php-format
 msgid "Automatic: %s"
 msgstr ""
 
 #. translators: %s: default source.
-#: includes/v2/admin/views/edit.php:213
+#: includes/v2/admin/views/edit.php:216
 msgid "Product data"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:219
+#: includes/v2/admin/views/edit.php:222
 msgid "Attributes"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:225
+#: includes/v2/admin/views/edit.php:228
 #: includes/v2/admin/views/new.php:36
 #: includes/v2/channels/specs/custom.php:19
 msgid "Other"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:226
+#: includes/v2/admin/views/edit.php:229
 msgid "Custom field"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:227
-#: includes/v2/admin/views/edit.php:232
+#: includes/v2/admin/views/edit.php:230
+#: includes/v2/admin/views/edit.php:235
 msgid "Fixed value"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:230
+#: includes/v2/admin/views/edit.php:233
 msgid "Custom field name"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:231
+#: includes/v2/admin/views/edit.php:234
 msgid "Custom field name, for example _ean"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:233
+#: includes/v2/admin/views/edit.php:236
 msgid "Same value for every product"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:283
+#: includes/v2/admin/views/edit.php:286
 msgid "Leave all empty to send every product."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:285
+#: includes/v2/admin/views/edit.php:288
 msgid "Only these categories"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:285
+#: includes/v2/admin/views/edit.php:288
 msgid "Leave out categories"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:292
+#: includes/v2/admin/views/edit.php:295
 msgid "Leave empty for all categories."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:295
+#: includes/v2/admin/views/edit.php:298
 msgid "Price between"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:297
+#: includes/v2/admin/views/edit.php:300
 msgid "Lowest price"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:297
+#: includes/v2/admin/views/edit.php:300
 msgid "and"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:298
+#: includes/v2/admin/views/edit.php:301
 msgid "Highest price"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:298
+#: includes/v2/admin/views/edit.php:301
 msgid "any"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:302
+#: includes/v2/admin/views/edit.php:305
 msgid "Only products on sale"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:302
+#: includes/v2/admin/views/edit.php:305
 msgid "Only products not on sale"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:305
+#: includes/v2/admin/views/edit.php:308
 msgid "Sale"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:306
+#: includes/v2/admin/views/edit.php:309
 msgid "Leave out products"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:306
+#: includes/v2/admin/views/edit.php:309
 msgid "Product IDs, separated by commas."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:309
+#: includes/v2/admin/views/edit.php:312
 msgid "What the channel wants (recommended)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:309
+#: includes/v2/admin/views/edit.php:312
 msgid "Every variation"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:309
+#: includes/v2/admin/views/edit.php:312
 msgid "Main product only"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:309
+#: includes/v2/admin/views/edit.php:312
 msgid "Default variation only"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:309
+#: includes/v2/admin/views/edit.php:312
 msgid "Cheapest variation only"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:312
+#: includes/v2/admin/views/edit.php:315
 msgid "Variations"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:312
+#: includes/v2/admin/views/edit.php:315
 msgid "Google wants every variation with its own color and size."
 msgstr ""
 
 #: includes/v2/admin/views/edit.php:320
+#: includes/v2/admin/views/edit.php:322
+msgid "Use the corrected filter and brand"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:321
+msgid "This feed was made before two corrections and still works as it did. Turn this on to use them: products you left out also stay out of a feed with only products on sale, and brands you approved on AI review are sent."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:332
 msgid "Every day"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:320
+#: includes/v2/admin/views/edit.php:332
 msgid "Only when I press Update now"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:322
 #: includes/v2/admin/views/edit.php:334
+#: includes/v2/admin/views/edit.php:346
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:79
 msgid "Twice a day"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:322
 #: includes/v2/admin/views/edit.php:334
+#: includes/v2/admin/views/edit.php:346
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:80
 msgid "Every hour"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:322
 #: includes/v2/admin/views/edit.php:334
+#: includes/v2/admin/views/edit.php:346
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:81
 #: includes/v2/engine/class-alg-wc-pxf-scheduler.php:126
 msgid "Every 15 minutes"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:330
+#: includes/v2/admin/views/edit.php:342
 msgid "Runs in the background in small batches."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:333
+#: includes/v2/admin/views/edit.php:345
 msgid "Pro"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:338
+#: includes/v2/admin/views/edit.php:350
 msgid "Updates twice a day, every hour or every 15 minutes get prices and stock to the channel faster."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:340
+#: includes/v2/admin/views/edit.php:352
 msgid "Update the feed"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:342
-#: includes/v2/admin/views/edit.php:345
+#: includes/v2/admin/views/edit.php:354
+#: includes/v2/admin/views/edit.php:357
 #: includes/v2/admin/views/pro.php:21
 msgid "Update when a product changes"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:342
+#: includes/v2/admin/views/edit.php:354
 msgid "At most every 10 minutes."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:343
-#: includes/v2/admin/views/edit.php:346
+#: includes/v2/admin/views/edit.php:355
+#: includes/v2/admin/views/edit.php:358
 #: includes/v2/admin/views/pro.php:22
 msgid "Leave out products with errors"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:343
-#: includes/v2/admin/views/edit.php:346
+#: includes/v2/admin/views/edit.php:355
+#: includes/v2/admin/views/edit.php:358
 msgid "Keeps the channel from rejecting the whole feed."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:345
+#: includes/v2/admin/views/edit.php:357
 #: includes/v2/admin/views/pro.php:21
 msgid "A sale or a sold-out product shows in the feed within minutes."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:348
+#: includes/v2/admin/views/edit.php:360
 msgid "Use approved AI titles"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:348
+#: includes/v2/admin/views/edit.php:360
 msgid "Only titles you approved on AI review. Your product pages do not change."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:349
+#: includes/v2/admin/views/edit.php:361
 msgid "Use approved AI descriptions"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:352
+#: includes/v2/admin/views/edit.php:364
 msgid "File name"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:358
+#: includes/v2/admin/views/edit.php:370
 msgid "File type"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:360
+#: includes/v2/admin/views/edit.php:372
 msgid "Compress the file (gzip)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:360
+#: includes/v2/admin/views/edit.php:372
 msgid "Only when the channel asks for it."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:365
-#: includes/v2/admin/views/edit.php:367
+#: includes/v2/admin/views/edit.php:377
+#: includes/v2/admin/views/edit.php:379
 msgid "Feed language"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:366
+#: includes/v2/admin/views/edit.php:378
 msgid "Polylang: only products in this language go into the feed, with their translated titles, descriptions and links."
 msgstr ""
 
 #. translators: %s: locale.
-#: includes/v2/admin/views/edit.php:367
+#: includes/v2/admin/views/edit.php:379
 #: includes/v2/admin/views/new.php:96
 #, php-format
 msgid "Site language (%s)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:371
-#: includes/v2/admin/views/edit.php:373
+#: includes/v2/admin/views/edit.php:383
+#: includes/v2/admin/views/edit.php:385
 msgid "Feed currency"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:372
+#: includes/v2/admin/views/edit.php:384
 msgid "Send prices in another currency, with the exchange rate from WPML WooCommerce Multilingual, CURCY or Aelia, or a fixed rate you type."
 msgstr ""
 
 #. translators: %s: currency code.
-#: includes/v2/admin/views/edit.php:373
+#: includes/v2/admin/views/edit.php:385
 #: includes/v2/admin/views/new.php:103
 #, php-format
 msgid "%s (shop currency)"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:376
-#: includes/v2/admin/views/edit.php:378
+#: includes/v2/admin/views/edit.php:388
+#: includes/v2/admin/views/edit.php:390
 #: includes/v2/admin/views/pro.php:27
 msgid "Upload the file to your server"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:377
+#: includes/v2/admin/views/edit.php:389
 msgid "After each update a copy of the file goes to your own server by FTP, FTPS or SFTP. The feed link keeps working as it is."
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:392
+#: includes/v2/admin/views/edit.php:404
 msgid "Faster updates and more: Pro features"
 msgstr ""
 
-#: includes/v2/admin/views/edit.php:396
+#: includes/v2/admin/views/edit.php:412
+#: includes/v2/admin/views/pro.php:28
+msgid "Rules"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:415
+msgid "Change values with rules"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:416
+msgid "If a field is empty use another, change words or prices, or leave products out of this feed. Your products do not change."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:417
+msgid "Add rule"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:422
+#: includes/v2/admin/views/pro.php:29
+msgid "EU pack"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:424
+msgid "Lowest price of the last 30 days (EU Omnibus rule)"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:424
+msgid "The crossed-out price in the feed follows the EU rule for sales."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:425
+msgid "Unit price (for example 500 ml, priced per 100 ml)"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:425
+msgid "Read from a product attribute or custom field."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:426
+msgid "EU energy label (EPREL number)"
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:426
+msgid "Sent to Google as the energy label certification."
+msgstr ""
+
+#: includes/v2/admin/views/edit.php:443
 msgid "Delete feed"
 msgstr ""
 
@@ -1989,7 +2050,7 @@ msgid "See every product and the exact fix, not only the counts."
 msgstr ""
 
 #: includes/v2/admin/views/pro.php:24
-#: includes/v2/admin/views/settings.php:46
+#: includes/v2/admin/views/settings.php:47
 msgid "Email alerts"
 msgstr ""
 
@@ -2018,15 +2079,7 @@ msgid "A copy of each new file goes to your own server by FTP, FTPS or SFTP."
 msgstr ""
 
 #: includes/v2/admin/views/pro.php:28
-msgid "Rules"
-msgstr ""
-
-#: includes/v2/admin/views/pro.php:28
 msgid "If a field is empty use another, change values, price and date math."
-msgstr ""
-
-#: includes/v2/admin/views/pro.php:29
-msgid "EU pack"
 msgstr ""
 
 #: includes/v2/admin/views/pro.php:29
@@ -2067,160 +2120,160 @@ msgstr ""
 msgid "This feed is updating now. The numbers below fill in as products are checked; reload when the update is done."
 msgstr ""
 
-#: includes/v2/admin/views/products.php:88
+#: includes/v2/admin/views/products.php:89
 msgid "In the feed"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:89
+#: includes/v2/admin/views/products.php:90
 msgid "Errors"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:90
+#: includes/v2/admin/views/products.php:91
 msgid "Warnings"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:91
+#: includes/v2/admin/views/products.php:92
 msgid "Left out"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:107
+#: includes/v2/admin/views/products.php:108
 msgid "Problems by reason"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:109
+#: includes/v2/admin/views/products.php:110
 msgid "No problems found on the last update."
 msgstr ""
 
 #. translators: %s: feed field, for example "Brand".
-#: includes/v2/admin/views/products.php:120
+#: includes/v2/admin/views/products.php:121
 #, php-format
 msgid "Field: %s"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:125
+#: includes/v2/admin/views/products.php:126
 msgid "Fix with AI"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:127
+#: includes/v2/admin/views/products.php:128
 msgid "Choose a source"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:154
-#: includes/v2/admin/views/products.php:168
+#: includes/v2/admin/views/products.php:155
+#: includes/v2/admin/views/products.php:169
 msgid "Products with problems"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:155
+#: includes/v2/admin/views/products.php:156
 msgid "Product"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:155
+#: includes/v2/admin/views/products.php:156
 msgid "Problem"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:155
+#: includes/v2/admin/views/products.php:156
 msgid "Action"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:157
+#: includes/v2/admin/views/products.php:158
 msgid "No products with problems on the last update."
 msgstr ""
 
-#: includes/v2/admin/views/products.php:162
+#: includes/v2/admin/views/products.php:163
 msgid "Edit product"
 msgstr ""
 
-#: includes/v2/admin/views/products.php:170
+#: includes/v2/admin/views/products.php:171
 msgid "See every product with a problem and the exact fix, with a link to edit it, not only the counts."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:20
+#: includes/v2/admin/views/settings.php:21
 msgid "Settings for all feeds"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:21
+#: includes/v2/admin/views/settings.php:22
 msgid "Most stores never change these."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:28
+#: includes/v2/admin/views/settings.php:29
 msgid "Updates"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:30
+#: includes/v2/admin/views/settings.php:31
 msgid "Products per batch"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:30
+#: includes/v2/admin/views/settings.php:31
 msgid "Lower it if feeds stop on a slow server."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:31
-msgid "Update with a server cron job instead (advanced)"
-msgstr ""
-
-#: includes/v2/admin/views/settings.php:31
-msgid "For sites with WordPress cron turned off. Ask your host to run wp-cron.php every 5 minutes."
-msgstr ""
-
-#: includes/v2/admin/views/settings.php:31
-msgid "Update with a server cron job instead"
+#: includes/v2/admin/views/settings.php:32
+msgid "WordPress cron"
 msgstr ""
 
 #: includes/v2/admin/views/settings.php:32
+msgid "Feeds update in the background with it. Nothing to set here."
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:32
+msgid "It is turned off on this site, so feeds need a server cron job: ask your host to run wp-cron.php every 5 minutes."
+msgstr ""
+
+#: includes/v2/admin/views/settings.php:33
 msgid "Feed files folder"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:32
+#: includes/v2/admin/views/settings.php:33
 msgid "Writable"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:32
+#: includes/v2/admin/views/settings.php:33
 msgid "Not writable"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:49
-#: includes/v2/admin/views/settings.php:51
+#: includes/v2/admin/views/settings.php:50
+#: includes/v2/admin/views/settings.php:52
 msgid "Email me when a feed has a problem"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:50
+#: includes/v2/admin/views/settings.php:51
 msgid "When an update fails, when more products are left out because of errors, or when a feed has not been updated for more than twice its schedule. At most one email per feed and problem a day."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:54
-#: includes/v2/admin/views/settings.php:56
+#: includes/v2/admin/views/settings.php:55
+#: includes/v2/admin/views/settings.php:57
 msgid "Send the emails to"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:55
+#: includes/v2/admin/views/settings.php:56
 msgid "One or more email addresses, separated by commas. Empty means the site admin email."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:62
+#: includes/v2/admin/views/settings.php:63
 msgid "Other screens"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:63
+#: includes/v2/admin/views/settings.php:64
 msgid "Feeds made with your own XML template before 4.0. They keep working as they are."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:63
+#: includes/v2/admin/views/settings.php:64
 msgid "Open classic feeds"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:66
+#: includes/v2/admin/views/settings.php:67
 msgid "Careful here"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:67
+#: includes/v2/admin/views/settings.php:68
 msgid "Remove feeds and files when the plugin is deleted"
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:67
-msgid "Feed settings and files in product-feeds are deleted. Classic feeds are not touched."
+#: includes/v2/admin/views/settings.php:68
+msgid "Feed settings and files in product-feeds are deleted, and channels can no longer read those links. Nothing is deleted while the free or Pro version is still installed. Classic feeds are not touched."
 msgstr ""
 
-#: includes/v2/admin/views/settings.php:69
+#: includes/v2/admin/views/settings.php:70
 msgid "Save changes"
 msgstr ""
 
@@ -2285,7 +2338,7 @@ msgstr[1] ""
 
 #. translators: %s: feed name.
 #: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:298
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:347
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:348
 #, php-format
 msgid "I could not find a feed called \"%s\"."
 msgstr ""
@@ -2334,91 +2387,91 @@ msgid "No complete file yet."
 msgstr ""
 
 #. translators: 1: feed name, 2: status.
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:326
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:327
 #, php-format
 msgid "%1$s: %2$s."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:342
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:343
 msgid "Which product?"
 msgstr ""
 
 #. translators: 1: product name, 2: feed name.
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:353
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:354
 #, php-format
 msgid "Nothing in the settings of %2$s leaves out \"%1$s\"."
 msgstr ""
 
 #. translators: 1: product name, 2: feed name.
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:353
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:354
 msgid "It will be in the file after the next build."
 msgstr ""
 
 #. translators: 1: product name, 2: feed name.
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:356
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:357
 #, php-format
 msgid "Why \"%1$s\" is not in %2$s:"
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:375
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:376
 msgid "The product is not published."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:378
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:379
 msgid "The product is password protected."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:381
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:382
 msgid "The product is hidden from the shop (catalog visibility)."
 msgstr ""
 
 #. translators: %s: stock status.
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:385
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:386
 #, php-format
 msgid "The feed only takes some stock statuses, and this product is \"%s\"."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:389
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:390
 msgid "The feed only takes some categories, and this product is in none of them."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:392
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:393
 msgid "The product is in a category the feed leaves out."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:396
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:397
 msgid "The feed only takes some tags, and this product has none of them."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:399
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:400
 msgid "The product has a tag the feed leaves out."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:402
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:403
 msgid "The product is on the feed's list of left out products."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:406
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:407
 msgid "The price is below the feed's lowest price."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:409
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:410
 msgid "The price is above the feed's highest price."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:412
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:413
 msgid "The feed only takes products on sale."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:414
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:415
 msgid "The feed leaves out products on sale."
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:430
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:431
 msgid "The feed leaves out products with errors, and this one has some:"
 msgstr ""
 
-#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:431
+#: includes/v2/ai/class-alg-wc-pxf-ai-abilities.php:432
 msgid "The product is in the file, but the channel will reject it because of these errors:"
 msgstr ""
 
@@ -2713,7 +2766,7 @@ msgstr ""
 #: includes/v2/channels/specs/pricerunner.php:42
 #: includes/v2/channels/specs/skroutz.php:57
 #: includes/v2/channels/specs/tiktok.php:51
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:629
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:630
 msgid "Brand"
 msgstr ""
 
@@ -2845,7 +2898,7 @@ msgstr ""
 #: includes/v2/channels/specs/openai.php:43
 #: includes/v2/channels/specs/tiktok.php:48
 #: includes/v2/channels/specs/tiktok.php:70
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:626
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:627
 msgid "Price"
 msgstr ""
 
@@ -2876,7 +2929,7 @@ msgstr ""
 
 #: includes/v2/channels/specs/google.php:76
 #: includes/v2/channels/specs/tiktok.php:65
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:635
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:636
 msgid "Pattern"
 msgstr ""
 
@@ -3313,17 +3366,17 @@ msgstr ""
 
 #. translators: %s: Error message.
 #: includes/v2/engine/class-alg-wc-pxf-engine.php:413
-#: includes/v2/engine/class-alg-wc-pxf-rest.php:509
+#: includes/v2/engine/class-alg-wc-pxf-rest.php:521
 #, php-format
 msgid "This product could not be read: %s"
 msgstr ""
 
-#: includes/v2/engine/class-alg-wc-pxf-engine.php:745
+#: includes/v2/engine/class-alg-wc-pxf-engine.php:749
 msgid "A batch stopped before it finished."
 msgstr ""
 
 #: includes/v2/engine/class-alg-wc-pxf-feeds.php:92
-#: includes/v2/engine/class-alg-wc-pxf-feeds.php:490
+#: includes/v2/engine/class-alg-wc-pxf-feeds.php:538
 msgid "Product feed"
 msgstr ""
 
@@ -3340,7 +3393,11 @@ msgstr ""
 msgid "The preview is not available: a part of the plugin is missing."
 msgstr ""
 
-#: includes/v2/engine/class-alg-wc-pxf-rest.php:641
+#: includes/v2/engine/class-alg-wc-pxf-rest.php:505
+msgid "A rule of this feed leaves this product out."
+msgstr ""
+
+#: includes/v2/engine/class-alg-wc-pxf-rest.php:653
 msgid "The category map must be a list of category and Google category ids."
 msgstr ""
 
@@ -3453,7 +3510,7 @@ msgid "The title is written in capital letters only. Channels ask for normal cap
 msgstr ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:373
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:374
 #, php-format
 msgid "%s product has no price or a price of 0"
 msgid_plural "%s products have no price or a price of 0"
@@ -3461,7 +3518,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:376
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:377
 #, php-format
 msgid "%s product has a sale price that is not lower than the price"
 msgid_plural "%s products have a sale price that is not lower than the price"
@@ -3469,7 +3526,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:379
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:380
 #, php-format
 msgid "%s product has no main image"
 msgid_plural "%s products have no main image"
@@ -3477,7 +3534,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:382
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:383
 #, php-format
 msgid "%s product shows the placeholder image"
 msgid_plural "%s products show the placeholder image"
@@ -3485,7 +3542,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:385
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:386
 #, php-format
 msgid "%s product has a GTIN in the wrong format"
 msgid_plural "%s products have a GTIN in the wrong format"
@@ -3493,7 +3550,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:388
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:389
 #, php-format
 msgid "%s product has a GTIN with a wrong check digit"
 msgid_plural "%s products have a GTIN with a wrong check digit"
@@ -3501,7 +3558,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:391
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:392
 #, php-format
 msgid "%s product has a GTIN Google does not accept"
 msgid_plural "%s products have a GTIN Google does not accept"
@@ -3509,7 +3566,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:394
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:395
 #, php-format
 msgid "%s product has an EAN with a length this channel does not accept"
 msgid_plural "%s products have an EAN with a length this channel does not accept"
@@ -3517,7 +3574,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:397
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:398
 #, php-format
 msgid "%s product has no GTIN and no brand with MPN"
 msgid_plural "%s products have no GTIN and no brand with MPN"
@@ -3525,7 +3582,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:400
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:401
 #, php-format
 msgid "%s product has a GTIN but is marked as having none"
 msgid_plural "%s products have a GTIN but are marked as having none"
@@ -3533,7 +3590,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:403
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:404
 #, php-format
 msgid "%s title has promotional words"
 msgid_plural "%s titles have promotional words"
@@ -3541,7 +3598,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:406
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:407
 #, php-format
 msgid "%s title is in capital letters only"
 msgid_plural "%s titles are in capital letters only"
@@ -3549,7 +3606,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Brand".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:412
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:413
 #, php-format
 msgid "%1$s product has no %2$s"
 msgid_plural "%1$s products have no %2$s"
@@ -3557,7 +3614,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Title".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:416
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:417
 #, php-format
 msgid "%1$s product has a %2$s that is too long"
 msgid_plural "%1$s products have a %2$s that is too long"
@@ -3565,7 +3622,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: field name, for example "Availability".
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:420
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:421
 #, php-format
 msgid "%1$s product has a %2$s value the channel does not accept"
 msgid_plural "%1$s products have a %2$s value the channel does not accept"
@@ -3573,33 +3630,33 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of products, 2: issue code.
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:423
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:424
 #, php-format
 msgid "%1$s product: %2$s"
 msgid_plural "%1$s products: %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:623
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:624
 msgid "Product link"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:628
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:629
 msgid "Availability"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:630
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:631
 msgid "GTIN"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:640
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:641
 msgid "Product type"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:641
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:642
 msgid "Identifier exists"
 msgstr ""
 
-#: includes/v2/validator/class-alg-wc-pxf-validator.php:642
+#: includes/v2/validator/class-alg-wc-pxf-validator.php:643
 msgid "Variant group"
 msgstr ""

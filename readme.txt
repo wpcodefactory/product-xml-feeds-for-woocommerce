@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, ae
 Tags: woocommerce, product xml feeds, xml, export
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 4.1.1
+Stable tag: 4.1.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -205,6 +205,17 @@ Once activated, go to WPFactory > Product Feeds and pick where you sell. Feeds m
 5. All feeds with their status and link, including feeds made with earlier versions.
 
 == Changelog ==
+
+= 4.1.2 - 28/12/2026 =
+* Fix - Custom template feeds made from scratch: the Fields tab shows the template in use, and saving the feed no longer empties its file.
+* Fix - New feeds: products you leave out also stay out of a feed with only products on sale, and brands you approved on AI review are sent. Feeds you already have do not change; a switch under Products and filters turns this on for them.
+* Fix - "Remove feeds and files when the plugin is deleted" now works. It is off until you turn it on in Settings.
+* Fix - Product check - A missing recommended field counts as a warning, not as an error.
+* New - Pro: "Rules and EU" tab on every feed, to change values with rules, leave products out, and set unit prices, energy labels and the EU 30-day lowest price.
+* Fix - Pro: Email alerts - The reasons for left out products list errors only.
+* Tweak - Settings - The server cron switch is replaced by a line that shows if WordPress cron is on.
+* Tweak - Pro: Classic feeds - Clearer hint for the custom meta filter.
+* Dev - Pro: WPFactory Key Manager - Library updated (to v1.1.3): fixes an error on the Plugins screen next to plugins with an older copy.
 
 = 4.1.1 - 21/12/2026 =
 * Tweak - Admin - Free: Pro options (faster updates, update on product change, leave out products with errors, feed currency, Polylang language, upload to your server, email alerts, product check) show as disabled fields with a "You will need Pro" note.
